@@ -1,0 +1,388 @@
+{
+  "number": 19,
+  "startDate": "2026-11-22T15:59:59.999Z",
+  "endDate": "2026-11-29T15:59:59.999Z",
+  "dateLabel": "2026年11月22日 — 29日",
+  "publishedAt": "2026-11-30T08:43:00.212Z",
+  "sections": [
+    {
+      "category": "官方/实验室",
+      "items": [
+        {
+          "title": "Taking Trainium3 to the Track: Generating Videos with LTX-2.5",
+          "titleZh": "将 Trainium3 带上轨道：使用 LTX-2.5 生成视频",
+          "description": "",
+          "descriptionZh": "",
+          "link": "https://huggingface.co/blog/video-trainium3",
+          "formattedDate": "2026年11月27日",
+          "source": "Hugging Face Blog",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon",
+          "titleZh": "介绍适用于 AMD Ryzen 和 Radeon 的 llama.cpp 基准测试仪表盘",
+          "description": "",
+          "descriptionZh": "",
+          "link": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
+          "formattedDate": "2026年11月26日",
+          "source": "Hugging Face Blog",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "Building on Nemotron 3.5 Parse: Open Data, Fine-Tuning, and Faster Inference",
+          "titleZh": "基于 Nemotron 3.5 Parse：开放数据、微调与更快的推理",
+          "description": "",
+          "descriptionZh": "",
+          "link": "https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin",
+          "formattedDate": "2026年11月26日",
+          "source": "Hugging Face Blog",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems",
+          "titleZh": "群、群落、团伙：如何构建、训练和评估多智能体系统",
+          "description": "",
+          "descriptionZh": "",
+          "link": "https://huggingface.co/blog/training-swarms",
+          "formattedDate": "2026年11月26日",
+          "source": "Hugging Face Blog",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "How to choose the next safe step in application modernization",
+          "titleZh": "如何在应用程序现代化过程中选择下一步的稳妥举措",
+          "description": "Learn how to assess a legacy application, choose a bounded modernization step, and reuse the method with a GitHub Copilot agent skill. The post How to choose the next safe step in application modernization appeared…",
+          "descriptionZh": "了解如何评估遗留应用程序、选择一个范围有限的现代化改造步骤，以及如何利用 GitHub Copilot 代理技能复用该方法。文章《如何选择应用程序现代化改造中的下一个安全步骤》已发布……",
+          "link": "https://github.blog/ai-and-ml/github-copilot/how-to-choose-the-next-safe-step-in-application-modernization/",
+          "formattedDate": "2026年11月25日",
+          "source": "GitHub Blog (AI & ML)",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity",
+          "titleZh": "从光谱到结构：运用质谱分析技能为谷歌反重力项目鉴定分子",
+          "description": "Mass Spec Skills empowers scientists using Google Antigravity to interpret tandem mass spectra.",
+          "descriptionZh": "“质谱技能”帮助使用 Google Antigravity 的科学家解读串联质谱图。",
+          "link": "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/",
+          "formattedDate": "2026年11月24日",
+          "source": "Google DeepMind Blog",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "GPT-6 models demonstrate intrinsic protein-design capabilities",
+          "titleZh": "GPT-6 模型展现出固有的蛋白质设计能力",
+          "description": "GPT-6 models design protein structures and sequences using reasoning and code. Lab tests found evidence of binding across five targets.",
+          "descriptionZh": "GPT-6 模型利用推理和代码设计蛋白质结构和序列。实验室测试发现了针对五个靶点的结合证据。",
+          "link": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
+          "formattedDate": "2026年11月24日",
+          "source": "OpenAI Blog",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "Searching for distant planets with Astra",
+          "titleZh": "利用Astra搜寻遥远的行星",
+          "description": "See how two amateur astronomers used Codex and Astra to find potential exoplanets in public data from NASA’s Kepler and TESS space telescopes.",
+          "descriptionZh": "来看看两位业余天文学家如何利用Codex和Astra，从美国宇航局（NASA）的开普勒（Kepler）和TESS空间望远镜的公开数据中发现潜在的系外行星。",
+          "link": "https://openai.com/index/searching-for-distant-planets-with-astra",
+          "formattedDate": "2026年11月24日",
+          "source": "OpenAI Blog",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "How Intentful uses dots to make more time for growth",
+          "titleZh": "Intentful 如何利用“点”来腾出更多时间用于成长",
+          "description": "Marina Petrova’s dot Aria helps research websites and build proposals, while proactively flagging messages and resolving issues.",
+          "descriptionZh": "玛丽娜·彼得罗娃开发的“dot Aria”不仅能协助研究网站并制定提案，还能主动标记消息并解决问题。",
+          "link": "https://openai.com/business/customer-stories/intentful-dots",
+          "formattedDate": "2026年11月24日",
+          "source": "OpenAI Blog",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "How iFood scales coding agents across 15,000 repositories",
+          "titleZh": "iFood 如何在 15,000 个代码仓库中扩展编码代理",
+          "description": "",
+          "descriptionZh": "",
+          "link": "https://openai.com/business/customer-stories/ifood",
+          "formattedDate": "2026年11月24日",
+          "source": "OpenAI Blog",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "Finding faster quantum algorithms with agents and formal verification",
+          "titleZh": "利用智能体和形式验证寻找更快的量子算法",
+          "description": "Using agent teams and formal verification to improve quantum algorithms for fusion and chemistry.",
+          "descriptionZh": "利用智能体团队和形式化验证来改进用于融合与化学的量子算法。",
+          "link": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+          "formattedDate": "2026年11月23日",
+          "source": "Google DeepMind Blog",
+          "alsoReportedBy": []
+        }
+      ]
+    },
+    {
+      "category": "科技媒体",
+      "items": [
+        {
+          "title": "Nvidia reverses course and brings Jensen Huang back as CEO",
+          "titleZh": "英伟达改变决定，让黄仁勋重返首席执行官职位",
+          "description": "The stunning reversal was supported by senior officials in the U.S. government.",
+          "descriptionZh": "这一令人震惊的逆转得到了美国政府高级官员的支持。",
+          "link": "https://techcrunch.com/2026/11/23/nvidia-reverses-course-and-brings-jensen-huang-back-as-ceo/",
+          "formattedDate": "2026年11月23日",
+          "source": "TechCrunch AI",
+          "alsoReportedBy": [
+            "Ars Technica AI"
+          ]
+        },
+        {
+          "title": "QCon San Francisco 2026: The Harness Is the New Operating System",
+          "titleZh": "2026年旧金山QCon大会：Harness 就是新一代操作系统",
+          "description": "At QCon San Francisco 2026, Mad Labs founder and CEO Manju Rajashekhar opened the conference arguing that the harness around an AI model, rather than the model itself, decides what an agent can do and how safely it does…",
+          "descriptionZh": "在2026年旧金山QCon大会上，Mad Labs创始人兼首席执行官曼朱·拉贾谢卡尔在大会开幕致辞中指出，决定智能体能做什么以及其操作安全性的关键在于AI模型的“约束机制”，而非模型本身……",
+          "link": "https://www.infoq.com/news/2026/11/harness-new-operating-system/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "formattedDate": "2026年11月22日",
+          "source": "InfoQ AI, ML & Data Eng",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "Character.AI’s plan to auction off users’ private chats challenged by state AGs",
+          "titleZh": "Character.AI计划拍卖用户私人聊天记录，遭到各州总检察长的质疑",
+          "description": "The proposed Character.ai bankruptcy sale includes sensitive personal data from more than 21 million U.S. accounts, including 2.1 million registered to minors, the state AGs said.",
+          "descriptionZh": "各州总检察长表示，拟议中的Character.ai破产资产出售涉及超过2100万个美国账户的敏感个人数据，其中包括210万个未成年人注册的账户。",
+          "link": "https://techcrunch.com/2026/11/25/state-ags-fight-character-ais-plan-to-auction-off-users-private-chats/",
+          "formattedDate": "2026年11月25日",
+          "source": "TechCrunch AI",
+          "alsoReportedBy": [
+            "Hacker News (AI)"
+          ]
+        },
+        {
+          "title": "Tidal to ban and remove millions of AI-generated tracks as AI slop inundates music streaming",
+          "titleZh": "随着低质量的AI音乐泛滥音乐流媒体平台，Tidal将封禁并下架数百万首AI生成的歌曲",
+          "description": "The company said it will still accept songs that were made with AI assistance, but not fully generated.",
+          "descriptionZh": "该公司表示，仍将接受借助人工智能辅助创作的歌曲，但不接受完全由人工智能生成的歌曲。",
+          "link": "https://techcrunch.com/2026/11/24/tidal-to-ban-and-remove-millions-of-ai-generated-tracks-as-ai-slop-inundates-music-streaming/",
+          "formattedDate": "2026年11月24日",
+          "source": "TechCrunch AI",
+          "alsoReportedBy": [
+            "Ars Technica AI"
+          ]
+        },
+        {
+          "title": "Anthropic launches Claude Ship, letting AI agents review, fix, and approve code changes",
+          "titleZh": "Anthropic 推出 Claude Ship，让 AI 代理能够审查、修复和批准代码更改",
+          "description": "As AI-generated code piles up, Anthropic's new developer tools aim to eliminate another bottleneck by letting agents handle routine approvals.",
+          "descriptionZh": "随着人工智能生成的代码日益增多，Anthropic的新开发工具旨在通过让智能代理处理常规审批流程，从而消除另一个瓶颈。",
+          "link": "https://techcrunch.com/2026/11/23/anthropic-launches-claude-ship-letting-ai-agents-review-fix-and-approve-code-changes/",
+          "formattedDate": "2026年11月23日",
+          "source": "TechCrunch AI",
+          "alsoReportedBy": [
+            "InfoQ AI, ML & Data Eng"
+          ]
+        },
+        {
+          "title": "Pinecone Introduces Open Source Vector Search Extension for PostgreSQL",
+          "titleZh": "Pinecone 推出适用于 PostgreSQL 的开源向量搜索扩展",
+          "description": "Pinecone has announced pg_pinecone, an open source PostgreSQL extension that adds vector search to existing pgvector columns without requiring a Pinecone account. Its native engine uses an IVF index with RaBitQ…",
+          "descriptionZh": "Pinecone 宣布推出 pg_pinecone，这是一个开源的 PostgreSQL 扩展，可在无需 Pinecone 账户的情况下，为现有的 pgvector 列添加向量搜索功能。其原生引擎采用基于 RaBitQ 的 IVF 索引……",
+          "link": "https://www.infoq.com/news/2026/11/pinecone-postgresql-vector/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "formattedDate": "2026年11月29日",
+          "source": "InfoQ AI, ML & Data Eng",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "Google Enhances its Open-Source MaxText Training Framework for Long-Context Training",
+          "titleZh": "谷歌增强了其开源的 MaxText 训练框架，以支持长上下文训练",
+          "description": "To address the computational, memory, and communication bottlenecks of long-context training, Google has integrated four context-parallelism strategies into MaxText, its open-source JAX training framework, enabling LLM…",
+          "descriptionZh": "为解决长上下文训练中的计算、内存和通信瓶颈，谷歌将其开源的 JAX 训练框架 MaxText 整合了四种上下文并行策略，从而使大型语言模型（LLM）……",
+          "link": "https://www.infoq.com/news/2026/11/google-long-context-training/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "formattedDate": "2026年11月28日",
+          "source": "InfoQ AI, ML & Data Eng",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "Azure AI Gateway Reaches General Availability as a Standalone Service",
+          "titleZh": "Azure AI Gateway 作为独立服务正式发布",
+          "description": "Microsoft has made Azure AI Gateway generally available as a standalone Azure service for governing access to AI models and MCP tools across providers. A free tier covers 10,000 requests per gateway per month; paid…",
+          "descriptionZh": "微软已将 Azure AI Gateway 作为一项独立的 Azure 服务正式发布，用于管理跨提供商的 AI 模型和 MCP 工具的访问权限。免费套餐每月每个网关支持 10,000 次请求；付费……",
+          "link": "https://www.infoq.com/news/2026/11/azure-ai-gateway-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "formattedDate": "2026年11月28日",
+          "source": "InfoQ AI, ML & Data Eng",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "Ars Live recap: Don’t expect military attacks on data centers to stop",
+          "titleZh": "Ars Live 回顾：别指望针对数据中心的军事袭击会停止",
+          "description": "Militaries have many reasons to target data centers and the cloud in wartime.",
+          "descriptionZh": "在战争时期，军队有诸多理由将数据中心和云端作为攻击目标。",
+          "link": "https://arstechnica.com/gadgets/2026/11/ars-live-recap-dont-expect-military-attacks-on-data-centers-to-stop/",
+          "formattedDate": "2026年11月25日",
+          "source": "Ars Technica AI",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "AI may soon change what it means to be a theoretical physicist",
+          "titleZh": "人工智能或许很快就会改变“理论物理学家”这一职业的内涵",
+          "description": "Frontier AI is already solving problems that once took top physicists a full day.",
+          "descriptionZh": "Frontier AI 已经能够解决一些问题，而这些问题过去曾让顶尖物理学家耗费一整天的时间。",
+          "link": "https://arstechnica.com/ai/2026/11/ai-can-do-the-calculations-physicists-are-figuring-out-what-comes-next/",
+          "formattedDate": "2026年11月25日",
+          "source": "Ars Technica AI",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "AI is straining America’s open records systems",
+          "titleZh": "人工智能正给美国的公开记录系统带来压力",
+          "description": "In Panton, Vermont, population 660, town clerk Kyle Rowe did it all. He crafted budgets, paid vendors, handled property tax disputes, and served as the town’s zoning supervisor and presiding elections officer. During…",
+          "descriptionZh": "在佛蒙特州潘顿镇（人口660人），镇书记员凯尔·罗伊包揽了所有工作。他负责编制预算、向供应商付款、处理房产税纠纷，同时还担任该镇的分区主管和选举主管。在……",
+          "link": "https://www.technologyreview.com/2026/11/25/1149702/ai-is-straining-americas-open-records-systems/",
+          "formattedDate": "2026年11月25日",
+          "source": "MIT Technology Review (AI)",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "What's going on with the Riemann hypothesis?",
+          "titleZh": "黎曼猜想到底是怎么回事？",
+          "description": "A new AI-assisted proof seems to be solid, but we're not sure what it tells us.",
+          "descriptionZh": "一项新的AI辅助证明看似站得住脚，但我们尚不确定它能告诉我们什么。",
+          "link": "https://arstechnica.com/ai/2026/11/whats-going-on-with-the-riemann-hypothesis/",
+          "formattedDate": "2026年11月24日",
+          "source": "Ars Technica AI",
+          "alsoReportedBy": []
+        }
+      ]
+    },
+    {
+      "category": "社区/独立博客",
+      "items": [
+        {
+          "title": "datasette-charts 0.1a0",
+          "titleZh": "datasette-charts 0.1a0",
+          "description": "Release: datasette-charts 0.1a0 I've been thinking about this problem for over a year now, but on Sunday I finally fired up Claude Fable 5.2 to build an initial prototype. The prototype went so well that this is now a…",
+          "descriptionZh": "发布：datasette-charts 0.1a0 我已经思考这个问题一年多了，但直到上周日，我才终于启动 Claude Fable 5.2 来构建一个初步原型。原型运行得非常顺利，因此现在这已经是一个……",
+          "link": "https://simonwillison.net/2026/Nov/23/datasette-charts/",
+          "formattedDate": "2026年11月23日",
+          "source": "Simon Willison's Weblog",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "Show HN: Talira – Search engine for software, built for AI agents",
+          "titleZh": "Show HN：Talira——专为AI代理打造的软件搜索引擎",
+          "description": "Hi HN, I'm Nathan. I wanted to share a project that I've been working on this month. A few weeks ago, my Rust target folders had grown to about 70 GB across many git worktrees, and I asked Claude to figure out how to…",
+          "descriptionZh": "嗨，HN，我是内森。我想分享一下我这个月一直在做的一个项目。几周前，我跨多个 Git 工作树的 Rust 目标文件夹总大小已增至约 70 GB，于是我请克劳德想办法……",
+          "link": "https://talira.ai/",
+          "formattedDate": "2026年11月26日",
+          "source": "Hacker News (AI)",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "Inside the AI Training Data Market — Gabe Greenberg, G2i",
+          "titleZh": "AI训练数据市场内幕——G2i的盖布·格林伯格",
+          "description": "A frontier lab can pay more for training data it gets to keep exclusive, or take a discount on data another lab can buy too. At AI Engineer CODE, G2i founder Gabe Greenberg tells swyx how labs make that decision, how…",
+          "descriptionZh": "一家前沿实验室可以为能够独家保留的训练数据支付更高价格，也可以选择以折扣价购买其他实验室也能买到的数据。在AI Engineer CODE大会上，G2i创始人盖布·格林伯格向swyx介绍了实验室如何做出这一决定，以及……",
+          "link": "https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/",
+          "formattedDate": "2026年11月27日",
+          "source": "Latent Space",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "AI agents are coming for big business",
+          "titleZh": "人工智能代理正进军大型企业领域",
+          "description": "Article URL: https://www.ft.com/content/c9de05b8-0916-436a-87fc-40337067b0d2 Comments URL: https://news.ycombinator.com/item?id=50680342 Points: 4 # Comments: 2",
+          "descriptionZh": "文章网址：https://www.ft.com/content/c9de05b8-0916-436a-87fc-40337067b0d2 评论网址： https://news.ycombinator.com/item?id=50680342 积分：4 # 评论：2",
+          "link": "https://www.ft.com/content/c9de05b8-0916-436a-87fc-40337067b0d2",
+          "formattedDate": "2026年11月28日",
+          "source": "Hacker News (AI)",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
+          "titleZh": "基于代码生成的人工智能插图比专用图像模型生成的图像更有用",
+          "description": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative \"design\" than their predecessors. If you ask these text-output models to…",
+          "descriptionZh": "2026年下半年发布的前沿大型语言模型（LLM）呈现出一个有趣的趋势：它们在视觉推理和创意“设计”方面的表现往往远胜于其前代产品。如果你让这些文本生成模型……",
+          "link": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+          "formattedDate": "2026年11月28日",
+          "source": "Simon Willison's Weblog",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "datasette-mcp 0.4",
+          "titleZh": "datasette-mcp 0.4",
+          "description": "Release: datasette-mcp 0.4 Fixed for compatibility with Datasette 1.0a44 . Tags: model-context-protocol , datasette",
+          "descriptionZh": "发布：datasette-mcp 0.4 已修复与 Datasette 1.0a44 的兼容性问题。标签：model-context-protocol、datasette",
+          "link": "https://simonwillison.net/2026/Nov/27/datasette-mcp/",
+          "formattedDate": "2026年11月27日",
+          "source": "Simon Willison's Weblog",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "How Clay Builds GTM Agents — Jeff Barg, Head of AI",
+          "titleZh": "Clay 如何构建 GTM 代理——Jeff Barg，AI 负责人",
+          "description": "How $1,500 could qualify every company in the world, why customers hate the model selector, and how Clay is building go-to-market infrastructure for every agent",
+          "descriptionZh": "1,500美元如何让全球每家公司都符合资格、客户为何讨厌模型选择器，以及克莱如何为每位代理构建市场推广基础设施",
+          "link": "https://latent.space/p/how-clay-builds-gtm-agents-jeff-barg-head-of-ai/",
+          "formattedDate": "2026年11月26日",
+          "source": "Latent Space",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "Quoting Jack Despain Zhou",
+          "titleZh": "引用杰克·德斯潘·周的话",
+          "description": "Among the many already existing effects of AI has been a great de-individualization. I open a YouTube video, and I hear Claude. I sit in a conference presentation, and I hear Claude. I open my email inbox, and I find…",
+          "descriptionZh": "人工智能已产生的诸多影响中，其中之一便是严重的去个性化。我打开一个YouTube视频，听到的却是克劳德的声音。我坐在会议室里听报告，听到的又是克劳德的声音。我打开邮箱，发现……",
+          "link": "https://simonwillison.net/2026/Nov/26/jack-despain-zhou/",
+          "formattedDate": "2026年11月26日",
+          "source": "Simon Willison's Weblog",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "The Revolution vs The Renaissance — Thariq Shihipar, OpenAI",
+          "titleZh": "“革命”与“文艺复兴”——塔里克·希希帕尔（Thariq Shihipar），OpenAI",
+          "description": "AI can make software cheap enough to produce by the thousand and still give you more time to make one thing feel right. At AI Engineer CODE, Thariq Shihipar shows how those two futures can coexist. In his fighting game,…",
+          "descriptionZh": "人工智能既能让软件的开发成本低到足以批量生产，又能让你有更多时间打磨细节，让每款作品都臻于完美。在AI Engineer CODE上，Thariq Shihipar 展示了这两种未来如何共存。在他的格斗游戏中……",
+          "link": "https://latent.space/p/the_revolution_vs_the_renaissance_thariq_shihipar_openai/",
+          "formattedDate": "2026年11月25日",
+          "source": "Latent Space",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "[AINews] Math Proofs Are Landing Faster Than We Can Read Them",
+          "titleZh": "[AINews] 数学证明的发布速度快得让我们来不及阅读",
+          "description": "November 25, 2026 — From Erdős problems to new bounds for matrix multiplication and Fourier transforms.",
+          "descriptionZh": "2026年11月25日——从埃尔德什问题到矩阵乘法和傅里叶变换的新界。",
+          "link": "https://latent.space/p/ainews-math-proofs-are-landing-faster-than-we-can-read-them/",
+          "formattedDate": "2026年11月25日",
+          "source": "Latent Space",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "AI enthusiast deletes Linux for a 24KB OS that boots in 74 ms",
+          "titleZh": "一位人工智能爱好者卸载了Linux，转而使用一个仅24KB、74毫秒即可启动的操作系统",
+          "description": "Article URL:…",
+          "descriptionZh": "文章网址：…",
+          "link": "https://www.tomshardware.com/tech-industry/artificial-intelligence/ai-enthusiast-deletes-linux-to-run-qwen3-on-a-24kb-pure-x86-64-assembly-os-28-000-times-smaller-than-model-system-boots-in-74-milliseconds-runs-llms-up-to-54-percent-faster",
+          "formattedDate": "2026年11月29日",
+          "source": "Hacker News (AI)",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "AI bots wreak havoc with UK restaurant bookings",
+          "titleZh": "AI机器人给英国餐厅的预订系统带来了巨大混乱",
+          "description": "Article URL: https://www.theguardian.com/business/2026/nov/28/ai-bots-wreak-havoc-uk-restaurant-bookings-meta-muse Comments URL: https://news.ycombinator.com/item?id=50684252 Points: 4 # Comments: 1",
+          "descriptionZh": "文章网址：https://www.theguardian.com/business/2026/nov/28/ai-bots-wreak-havoc-uk-restaurant-bookings-meta-muse 评论网址： https://news.ycombinator.com/item?id=50684252 积分：4 # 评论：1",
+          "link": "https://www.theguardian.com/business/2026/nov/28/ai-bots-wreak-havoc-uk-restaurant-bookings-meta-muse",
+          "formattedDate": "2026年11月29日",
+          "source": "Hacker News (AI)",
+          "alsoReportedBy": []
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "collected": 259,
+    "published": 35,
+    "sourceCount": 11,
+    "translated": true
+  }
+}
