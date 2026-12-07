@@ -1,0 +1,400 @@
+{
+  "number": 20,
+  "startDate": "2026-11-29T15:59:59.999Z",
+  "endDate": "2026-12-06T15:59:59.999Z",
+  "dateLabel": "2026年11月29日 — 12月6日",
+  "publishedAt": "2026-12-07T10:19:43.518Z",
+  "sections": [
+    {
+      "category": "官方/实验室",
+      "items": [
+        {
+          "title": "Bringing dots to more people in ChatGPT",
+          "titleZh": "让更多人通过 ChatGPT 体验“点”的功能",
+          "description": "Dots are now available with ChatGPT Plus worldwide. Get a proactive assistant that handles everyday tasks, works across your apps, and helps at home and at work.",
+          "descriptionZh": "Dots 现已随 ChatGPT Plus 在全球范围内推出。拥有一位主动型助手，它能处理日常任务，在您的各类应用中无缝协作，并在家庭和工作场景中为您提供帮助。",
+          "link": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+          "formattedDate": "2026年12月2日",
+          "source": "OpenAI Blog",
+          "alsoReportedBy": [
+            "TechCrunch AI"
+          ]
+        },
+        {
+          "title": "OpenAI and AWS expand partnership at re:Invent",
+          "titleZh": "OpenAI 与 AWS 在 re:Invent 大会上深化合作",
+          "description": "OpenAI and AWS are expanding their partnership to help enterprises strengthen cyber defenses and bring AI into production.",
+          "descriptionZh": "OpenAI 和 AWS 正在扩大合作，以帮助企业加强网络防御并将人工智能投入生产。",
+          "link": "https://openai.com/index/openai-aws-reinvent-2026",
+          "formattedDate": "2026年12月1日",
+          "source": "OpenAI Blog",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "State of Open Source on Hugging Face: Fall 2026",
+          "titleZh": "Hugging Face 开源现状：2026年秋季",
+          "description": "",
+          "descriptionZh": "",
+          "link": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+          "formattedDate": "2026年11月30日",
+          "source": "Hugging Face Blog",
+          "alsoReportedBy": [
+            "InfoQ AI, ML & Data Eng"
+          ]
+        },
+        {
+          "title": "More agents, fewer blind spots: Inside GitHub Copilot code review",
+          "titleZh": "更多代理，更少盲点：深入了解 GitHub Copilot 的代码审查",
+          "description": "How Copilot code review combines independent AI reviewers to find more bugs with less noise. The post More agents, fewer blind spots: Inside GitHub Copilot code review appeared first on The GitHub Blog.",
+          "descriptionZh": "GitHub Copilot 代码审查如何通过整合独立的 AI 审查员，在减少误报的同时发现更多缺陷。文章《更多审查员，更少盲点：GitHub Copilot 代码审查揭秘》首发于 GitHub 博客。",
+          "link": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+          "formattedDate": "2026年11月30日",
+          "source": "GitHub Blog (AI & ML)",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "Expanding AI access for California’s public servants",
+          "titleZh": "扩大加利福尼亚州公职人员对人工智能的访问权限",
+          "description": "Eligible California state and local agencies can get ChatGPT Enterprise with no monthly platform fee per user and 50% off usage. Learn how to request a quote.",
+          "descriptionZh": "符合条件的加利福尼亚州及地方机构可免费获取 ChatGPT Enterprise（无需支付按用户计算的月度平台费），并享受 50% 的使用费折扣。了解如何申请报价。",
+          "link": "https://openai.com/index/expanding-ai-access-california-government",
+          "formattedDate": "2026年12月4日",
+          "source": "OpenAI Blog",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "Ash: a leading Physical AI model built for the edge",
+          "titleZh": "Ash：一款专为边缘计算打造的领先物理人工智能模型",
+          "description": "",
+          "descriptionZh": "",
+          "link": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+          "formattedDate": "2026年12月4日",
+          "source": "Hugging Face Blog",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "Sierra completes 3 months of work in 2 days with Codex",
+          "titleZh": "Sierra借助Codex，仅用2天就完成了原本需要3个月的工作",
+          "description": "Sierra uses Codex to build and scale an internal AI platform that helps employees find answers, prepare for meetings, ship code, and more.",
+          "descriptionZh": "Sierra 利用 Codex 构建并扩展了一个内部人工智能平台，该平台可帮助员工查找答案、准备会议、发布代码等。",
+          "link": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+          "formattedDate": "2026年12月4日",
+          "source": "OpenAI Blog",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+          "titleZh": "欢迎使用 Qwen 4：设备端的尖端智能",
+          "description": "",
+          "descriptionZh": "",
+          "link": "https://huggingface.co/blog/qwen4",
+          "formattedDate": "2026年12月4日",
+          "source": "Hugging Face Blog",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+          "titleZh": "《Molmo 3：为开放式视觉语言模型注入3D理解能力并提供基础支持》",
+          "description": "",
+          "descriptionZh": "",
+          "link": "https://huggingface.co/blog/allenai/molmo3",
+          "formattedDate": "2026年12月3日",
+          "source": "Hugging Face Blog",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "How do you build securely when AI is writing more of the code?",
+          "titleZh": "当人工智能编写越来越多的代码时，如何确保开发的安全性？",
+          "description": "AI writes more code, faster, but security still needs your judgment. See how GitHub combines static and AI-powered security analysis, right where you work. The post How do you build securely when AI is writing more of…",
+          "descriptionZh": "AI 能更快地编写更多代码，但安全性仍需依靠你的判断。了解 GitHub 如何在你的工作环境中结合静态分析和基于 AI 的安全分析。文章《当 AI 编写越来越多的代码时，如何确保安全开发……》",
+          "link": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
+          "formattedDate": "2026年12月2日",
+          "source": "GitHub Blog (AI & ML)",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+          "titleZh": "CellGemma：预测细胞反应，助力加速癌症研究",
+          "description": "",
+          "descriptionZh": "",
+          "link": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+          "formattedDate": "2026年12月1日",
+          "source": "Google DeepMind Blog",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "Accurate scientific data curation and citation verification with Google Antigravity",
+          "titleZh": "利用 Google Antigravity 进行精准的科学数据整理与引用验证",
+          "description": "New Scientific Literature customizations to turn papers into datasets and verified manuscripts.",
+          "descriptionZh": "新的科学文献定制功能，可将论文转化为数据集和经过验证的稿件。",
+          "link": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+          "formattedDate": "2026年12月1日",
+          "source": "Google DeepMind Blog",
+          "alsoReportedBy": []
+        }
+      ]
+    },
+    {
+      "category": "科技媒体",
+      "items": [
+        {
+          "title": "Nvidia CEO Jensen Huang’s hearing in a word: Yikes",
+          "titleZh": "英伟达首席执行官黄仁勋的听证会，一言以蔽之：天哪",
+          "description": "In his 12 hour closed door testimony, Huang admitted to chip diversion to China. He also testified that JD Vance had pressured Nvidia's board to reinstate him.",
+          "descriptionZh": "在长达12小时的闭门作证中，黄某承认曾将芯片转运至中国。他还作证称，JD·万斯曾向英伟达董事会施压，要求恢复他的职务。",
+          "link": "https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/",
+          "formattedDate": "2026年12月2日",
+          "source": "TechCrunch AI",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "Warren tears into Nvidia’s Huang over China chip sales and Trump ties",
+          "titleZh": "沃伦就英伟达在华芯片销售及与特朗普的关系猛烈抨击英伟达CEO黄仁勋",
+          "description": "Sen. Elizabeth Warren (D-MA) slammed Nvidia CEO Jensen Huang over China chip sales, alleged deception, and ties to the Trump administration, framing the controversy as a national security and political corruption…",
+          "descriptionZh": "参议员伊丽莎白·沃伦（马萨诸塞州民主党）就英伟达首席执行官黄仁勋向中国销售芯片、涉嫌欺骗以及与特朗普政府的关系等问题对其进行了猛烈抨击，并将这一争议定性为涉及国家安全和政治腐败的问题……",
+          "link": "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties/",
+          "formattedDate": "2026年12月3日",
+          "source": "TechCrunch AI",
+          "alsoReportedBy": [
+            "Hacker News (AI)"
+          ]
+        },
+        {
+          "title": "Bernie Sanders declares AI a ‘national emergency’ and calls upon Congress to ‘prevent a catastrophe for humanity’",
+          "titleZh": "伯尼·桑德斯将人工智能称为“国家紧急状态”，并呼吁国会“防止人类遭遇灾难”",
+          "description": "The senator's warning comes at a time when AI is front of mind on Capitol Hill as Nvidia CEO Jensen Huang testifies before various legislators.",
+          "descriptionZh": "这位参议员的警告正值人工智能成为国会山热议话题之际，英伟达首席执行官黄仁勋正在向多位议员作证。",
+          "link": "https://techcrunch.com/2026/12/02/bernie-sanders-declares-ai-a-national-emergency-and-calls-upon-congress-to-prevent-a-catastrophe-for-humanity/",
+          "formattedDate": "2026年12月2日",
+          "source": "TechCrunch AI",
+          "alsoReportedBy": [
+            "Hacker News (AI)"
+          ]
+        },
+        {
+          "title": "Perplexity caught an autonomous AI hacker trying to steal tokens",
+          "titleZh": "Perplexity 抓获了一名试图窃取代币的自主人工智能黑客",
+          "description": "The cyberattack targeting Perplexity was carried out using an open source harness called Cairn, similar to the widely used Artex hacking tool.",
+          "descriptionZh": "针对Perplexity的网络攻击是利用一个名为Cairn的开源工具包实施的，该工具包与广泛使用的Artex黑客工具类似。",
+          "link": "https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/",
+          "formattedDate": "2026年12月2日",
+          "source": "TechCrunch AI",
+          "alsoReportedBy": [
+            "Hacker News (AI)"
+          ]
+        },
+        {
+          "title": "Robo-soldier startup imploding after co-founder firing, missed payrolls",
+          "titleZh": "机器人士兵初创公司因解雇联合创始人且未能按时发放工资而陷入崩溃",
+          "description": "Co-founder’s lawsuit accuses Foundation’s CEO of being a “serial fraudster.”",
+          "descriptionZh": "联合创始人提起的诉讼指控该基金会首席执行官是“惯犯”。",
+          "link": "https://arstechnica.com/ai/2026/12/robo-soldier-startup-imploding-after-co-founder-firing-missed-payrolls/",
+          "formattedDate": "2026年12月4日",
+          "source": "Ars Technica AI",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "Ars Live: How to make sure AI benefits society",
+          "titleZh": "Ars Live：如何确保人工智能造福社会",
+          "description": "Join us for a talk with Alondra Nelson, who helped develop an AI Bill of Rights.",
+          "descriptionZh": "欢迎参加我们与阿隆德拉·尼尔森的对谈，她曾参与制定《人工智能权利法案》。",
+          "link": "https://arstechnica.com/staff/2026/12/ars-live-how-to-make-sure-ai-benefits-society/",
+          "formattedDate": "2026年12月4日",
+          "source": "Ars Technica AI",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "CircleCI Expands Smarter Testing to Reduce CI/CD Costs and Accelerate AI-Driven Development",
+          "titleZh": "CircleCI 扩展“更智能的测试”功能，以降低 CI/CD 成本并加速人工智能驱动的开发",
+          "description": "CircleCI is expanding its Smarter Testing capabilities to help engineering teams reduce CI/CD pipeline times and compute costs as AI coding agents increase the volume of code being produced. By Craig Risi",
+          "descriptionZh": "随着人工智能编码代理生成的代码量不断增加，CircleCI 正扩展其“更智能的测试”功能，以帮助工程团队缩短 CI/CD 管道的处理时间并降低计算成本。作者：克雷格·里西",
+          "link": "https://www.infoq.com/news/2026/12/circleci-ai-testing/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "formattedDate": "2026年12月4日",
+          "source": "InfoQ AI, ML & Data Eng",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "AWS Introduces Greenlight to Draft and Formally Verify Policies for AI Agents",
+          "titleZh": "AWS 推出 Greenlight，用于起草和正式验证 AI 代理的策略",
+          "description": "AWS has put Greenlight into preview, a service that drafts agent rules from documents and traces, checks them with automated reasoning, and enforces approved policies outside the agent. By Daniel Dominguez",
+          "descriptionZh": "AWS 已将 Greenlight 推出预览版，该服务能够根据文档和跟踪记录起草代理规则，通过自动化推理对其进行验证，并在代理外部执行已批准的策略。作者：Daniel Dominguez",
+          "link": "https://www.infoq.com/news/2026/12/aws-greenlight-agents/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "formattedDate": "2026年12月4日",
+          "source": "InfoQ AI, ML & Data Eng",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "Azure HorizonDB Reaches General Availability with Vector Search and AI Functions Inside PostgreSQ",
+          "titleZh": "Azure HorizonDB 正式发布，支持 PostgreSQL 内的向量搜索和 AI 函数",
+          "description": "Microsoft has made Azure HorizonDB, its PostgreSQL-compatible database with disaggregated compute and storage, generally available in 13 regions, a year after its Ignite 2025 preview. The release adds in-database AI…",
+          "descriptionZh": "微软已在其Ignite 2025大会上预览该产品一年后，正式在13个区域全面推出Azure HorizonDB——这是一款计算与存储分离、兼容PostgreSQL的数据库。此次发布新增了数据库内AI功能……",
+          "link": "https://www.infoq.com/news/2026/12/azure-horizondb-postgresql-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "formattedDate": "2026年12月4日",
+          "source": "InfoQ AI, ML & Data Eng",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "Amazon tightens safety rules after AI toys teach kids about knives and sex",
+          "titleZh": "AI玩具向儿童传授刀具和性知识后，亚马逊收紧安全规定",
+          "description": "Chatbot-powered toys need \"pre-approval,\" content filtering before being sold.",
+          "descriptionZh": "搭载聊天机器人的玩具在上市前需要经过“预先审批”和内容过滤。",
+          "link": "https://arstechnica.com/ai/2026/12/amazon-tightens-safety-rules-after-ai-toys-teach-kids-about-knives-and-sex/",
+          "formattedDate": "2026年12月3日",
+          "source": "Ars Technica AI",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "Microsoft sued by families sick of data center’s 24/7 noise, high-pitched squealing",
+          "titleZh": "微软被受够了数据中心全天候噪音和尖锐啸叫的居民家庭起诉",
+          "description": "Microsoft-linked New Jersey data center is destroying kids’ lives, lawsuit says.",
+          "descriptionZh": "诉讼称，与微软有关联的新泽西州数据中心正在毁掉孩子们的生命。",
+          "link": "https://arstechnica.com/tech-policy/2026/12/microsoft-sued-by-families-sick-of-data-centers-24-7-noise-high-pitched-squealing/",
+          "formattedDate": "2026年12月3日",
+          "source": "Ars Technica AI",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "Rethinking governance for AI at scale",
+          "titleZh": "重新思考大规模人工智能的治理问题",
+          "description": "The golden rule of good design is: The most sophisticated solutions are almost invisible. A well-designed transit system gets riders where they need to go without asking them to decipher cryptic signage. A thoughtfully…",
+          "descriptionZh": "优秀设计的黄金法则是：最精妙的解决方案往往几乎看不出来。一个设计精良的公共交通系统能让乘客轻松到达目的地，而无需他们费力解读晦涩难懂的标识。一个经过深思熟虑的……",
+          "link": "https://www.technologyreview.com/2026/12/03/1148873/rethinking-governance-for-ai-at-scale/",
+          "formattedDate": "2026年12月3日",
+          "source": "MIT Technology Review (AI)",
+          "alsoReportedBy": []
+        }
+      ]
+    },
+    {
+      "category": "社区/独立博客",
+      "items": [
+        {
+          "title": "Large CSV imports in Datasette (Datasette Advent Day 1)",
+          "titleZh": "在 Datasette 中导入大型 CSV 文件（Datasette 圣诞倒计时第 1 天）",
+          "description": "Large CSV imports in Datasette (Datasette Advent Day 1) My open source project Datasette has accumulated a lot of new features this year that I haven't done a great job in explaining. I've decided to fix that this…",
+          "descriptionZh": "在 Datasette 中导入大型 CSV 文件（Datasette 圣诞倒计时第 1 天） 我的开源项目 Datasette 今年新增了许多功能，但我之前并没有很好地加以说明。我决定在……",
+          "link": "https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/",
+          "formattedDate": "2026年12月1日",
+          "source": "Simon Willison's Weblog",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "datasette 1.0a45",
+          "titleZh": "datasette 1.0a45",
+          "description": "Release: datasette 1.0a45 This alpha introduces a major new feature: many-to-many relationship display and editing across both tables and row pages. The documentation has details and screenshots, or you can watch a demo…",
+          "descriptionZh": "发布：datasette 1.0a45 此 Alpha 版本引入了一项重要新功能：在表和行页面之间显示和编辑多对多关系。文档中提供了详细信息和截图，您也可以观看演示视频……",
+          "link": "https://simonwillison.net/2026/Dec/1/datasette/",
+          "formattedDate": "2026年12月1日",
+          "source": "Simon Willison's Weblog",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "Ask HN: I can't come to a conclusion about AI. What should I do?",
+          "titleZh": "向HN提问：我对人工智能无法得出结论。我该怎么办？",
+          "description": "I mostly dislike and criticize using generated AI in art and creative things, but programming is not always things like web front-end and game development. It can be mathematical and problem solvational. So recently Gen…",
+          "descriptionZh": "我通常不喜欢也不赞成在艺术和创意领域使用AI生成的内容，但编程并不总是像网页前端和游戏开发那样。它也可以涉及数学和问题解决。所以最近Gen……",
+          "link": "https://news.ycombinator.com/item?id=50695529",
+          "formattedDate": "2026年11月30日",
+          "source": "Hacker News (AI)",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "The road to unlimited AI Boom",
+          "titleZh": "通往无限人工智能繁荣之路",
+          "description": "Article URL: https://discuss.google.dev/t/trusted-automation-with-google-antigravity-scaling-secure-finance-integrations-from-40-days-to-5/383313 Comments URL: https://news.ycombinator.com/item?id=50693061 Points: 3 #…",
+          "descriptionZh": "文章网址：https://discuss.google.dev/t/trusted-automation-with-google-antigravity-scaling-secure-finance-integrations-from-40-days-to-5/383313 评论网址： https://news.ycombinator.com/item?id=50693061 积分：3 #…",
+          "link": "https://discuss.google.dev/t/trusted-automation-with-google-antigravity-scaling-secure-finance-integrations-from-40-days-to-5/383313",
+          "formattedDate": "2026年11月29日",
+          "source": "Hacker News (AI)",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "[AINews] Anthropic joins OpenAI and MAI to shows its Pretraining Curve.",
+          "titleZh": "[AINews] Anthropic 加入 OpenAI 和 MAI 的行列，展示了其预训练曲线。",
+          "description": "December 4, 2026 — Is this loss?",
+          "descriptionZh": "2026年12月4日——这是损失吗？",
+          "link": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/",
+          "formattedDate": "2026年12月5日",
+          "source": "Latent Space",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "Talk Python: Hello Python 3.15, now we can use 3.11",
+          "titleZh": "Talk Python：Python 3.15 问好，现在我们可以使用 3.11 了",
+          "description": "Talk Python: Hello Python 3.15, now we can use 3.11 I'm the guest on the latest episode of the Talk Python podcast with Michael Kennedy. We talked about a bunch of different topics - Datasette Lite and Datasette Agent ,…",
+          "descriptionZh": "《Talk Python》：Python 3.15 问世，现在我们可以使用 3.11 了。我是迈克尔·肯尼迪主持的《Talk Python》播客最新一期节目的嘉宾。我们讨论了许多不同的主题——Datasette Lite 和 Datasette Agent，……",
+          "link": "https://simonwillison.net/2026/Dec/4/talk-python/",
+          "formattedDate": "2026年12月4日",
+          "source": "Simon Willison's Weblog",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly",
+          "titleZh": "深度解析：Anthropic斥资15亿美元押注AI服务 | 埃迪·西格尔与休·温伯利",
+          "description": "What happens when code gets cheap, their approach to picking projects, keeping teams small, and pricing the work.",
+          "descriptionZh": "当代码变得廉价时会发生什么，他们如何选择项目、保持团队规模精简以及如何定价。",
+          "link": "https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/",
+          "formattedDate": "2026年12月4日",
+          "source": "Latent Space",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "November sponsors-only newsletter",
+          "titleZh": "11月赞助商专刊",
+          "description": "I just sent the November edition of my sponsors-only monthly newsletter . If you are a sponsor (or start a sponsorship now) you can access it here . This month: LLM inflection points at AIE Code Summit Engineering…",
+          "descriptionZh": "我刚刚发送了仅限赞助商阅读的11月期月度通讯。如果您是赞助商（或现在开始赞助），可点击此处查看。本月内容：AIE Code Summit Engineering大会上的LLM转折点……",
+          "link": "https://simonwillison.net/2026/Dec/4/november/",
+          "formattedDate": "2026年12月4日",
+          "source": "Simon Willison's Weblog",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "Inside Artificial Analysis v5: How the AI Leaderboard Got Rebuilt",
+          "titleZh": "《Inside Artificial Analysis》第5期：AI排行榜是如何重构的",
+          "description": "When we first had Artificial Analysis on ( https://latent.space/p/artificialanalysis/ ), we talked about how a side project in Sydney became a leaderboard that engineers check every time a new model drops. For the…",
+          "descriptionZh": "当初我们首次推出“人工分析”（https://latent.space/p/artificialanalysis/）时，曾提到一个始于悉尼的副项目是如何演变为工程师们每次有新模型发布时都会查看的排行榜的。对于……",
+          "link": "https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/",
+          "formattedDate": "2026年12月4日",
+          "source": "Latent Space",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "[AINews] Bots drive Cognition to $78B, Baseten at $30B — Bots are Hot!",
+          "titleZh": "[AINews] 机器人推动Cognition估值达780亿美元，Baseten估值达300亿美元——机器人正火！",
+          "description": "December 3, 2026 — More than $6B for the company behind Devin and one of its inference providers.",
+          "descriptionZh": "2026年12月3日——Devin背后的公司及其一家推理服务提供商共获得超过60亿美元融资。",
+          "link": "https://latent.space/p/ainews-bots-drive-cognition-to-78b-baseten-at-30b-bots-are-hot/",
+          "formattedDate": "2026年12月4日",
+          "source": "Latent Space",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "OpenAI growth stalls, reigniting fears about the AI boom",
+          "titleZh": "OpenAI增长停滞，再次引发对人工智能热潮的担忧",
+          "description": "Article URL: https://www.latimes.com/business/story/2026-12-04/openai-growth-stalls-reigniting-fears-about-ai-boom Comments URL: https://news.ycombinator.com/item?id=50770223 Points: 2 # Comments: 0",
+          "descriptionZh": "文章网址：https://www.latimes.com/business/story/2026-12-04/openai-growth-stalls-reigniting-fears-about-ai-boom 评论网址： https://news.ycombinator.com/item?id=50770223 积分：2 # 评论：0",
+          "link": "https://www.latimes.com/business/story/2026-12-04/openai-growth-stalls-reigniting-fears-about-ai-boom",
+          "formattedDate": "2026年12月5日",
+          "source": "Hacker News (AI)",
+          "alsoReportedBy": []
+        },
+        {
+          "title": "Bitcoin Tumbles Below $42,000 on AI-Driven Encryption Fears",
+          "titleZh": "受人工智能引发的加密货币担忧影响，比特币跌破42,000美元",
+          "description": "Article URL: https://www.bloomberg.com/news/articles/2026-12-04/bitcoin-slides-below-50-000-on-ai-driven-encryption-fears Comments URL: https://news.ycombinator.com/item?id=50770129 Points: 1 # Comments: 0",
+          "descriptionZh": "文章网址：https://www.bloomberg.com/news/articles/2026-12-04/bitcoin-slides-below-50-000-on-ai-driven-encryption-fears 评论网址： https://news.ycombinator.com/item?id=50770129 积分：1 # 评论：0",
+          "link": "https://www.bloomberg.com/news/articles/2026-12-04/bitcoin-slides-below-50-000-on-ai-driven-encryption-fears",
+          "formattedDate": "2026年12月5日",
+          "source": "Hacker News (AI)",
+          "alsoReportedBy": []
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "collected": 253,
+    "published": 36,
+    "sourceCount": 11,
+    "translated": true
+  }
+}
