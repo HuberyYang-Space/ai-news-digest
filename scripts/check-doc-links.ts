@@ -8,10 +8,10 @@ import process from 'node:process'
  *
  *   pnpm check-docs
  *
- * 守三件事，对应项目/全局 CLAUDE.md 里三条会静默失效的约定：
- *   1. 相对链接指向的文件还在（改文件名时链接会烂掉，而 md 不会报错）
- *   2. 指向 README 小节的锚点还在（索引表全靠它，改标题就断，页面上看不出来）
- *   3. 提到仓库里的文件时必须写成链接，不能只套一层反引号
+ * 检查 AGENTS.md、README.md 和 .docs 下的 Markdown。
+ *   1. 相对链接指向的文件或目录存在
+ *   2. 链接中的 Markdown 标题锚点存在
+ *   3. 在行内代码中引用已跟踪的项目文件时附上该文件的链接
  *
  * 扫描范围刻意不含 docs/agents/：那是 skill 按固定格式读取的配置，
  * 里面引用的 CONTEXT.md / docs/adr/ 本来就允许尚未创建，不归本仓库的文档规范管。
@@ -19,7 +19,7 @@ import process from 'node:process'
 
 const ROOT = process.cwd()
 
-const DOC_GLOBS = ['CLAUDE.md', 'CLAUDE.local.md', 'README.md']
+const ROOT_DOCS = ['AGENTS.md', 'README.md']
 const DOC_DIRS = ['.docs']
 
 /** 只有「看起来像仓库文件」的反引号内容才受规则 3 约束 */
@@ -53,7 +53,8 @@ function docFiles(): string[] {
   const fromDirs = DOC_DIRS.flatMap(dir =>
     existsSync(path.join(ROOT, dir)) ? git('ls-files', '--cached', '--others', '--exclude-standard', dir) : [],
   )
-  return [...DOC_GLOBS.filter(f => existsSync(path.join(ROOT, f))), ...fromDirs.filter(f => f.endsWith('.md'))]
+  return [...ROOT_DOCS, ...fromDirs.filter(file => file.endsWith('.md'))]
+    .filter(file => existsSync(path.join(ROOT, file)))
 }
 
 /** GitHub 的标题锚点：去掉行内格式与标点，空格转连字符，中文原样保留 */

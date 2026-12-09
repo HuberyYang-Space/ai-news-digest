@@ -176,6 +176,8 @@ pnpm typecheck             # vue-tsc 类型检查
 
 ## Contributing
 
+项目约束和任务入口见 [协作规则](AGENTS.md)。在 Codex 中接续已有任务时，可查 [接续入口](.docs/codex-context/README.md)。
+
 欢迎提 Issue / PR。改动涉及选取算法时，用 `pnpm rebuild-issue <期号> --skip-translation` 在真实历史数据上验证效果；改动涉及渲染时，用 `pnpm build && pnpm preview` 验证。提交前确保 `pnpm typecheck` 和 `pnpm lint` 通过。
 
 ## License

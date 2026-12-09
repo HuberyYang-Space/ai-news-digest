@@ -11,10 +11,10 @@ loadEnv()
  * 出刊：把一个时间窗口内的快照聚合成新的一期。
  *
  * 用法：
- *   pnpm publish                  接着上一期继续，截到本周一 00:00（周一出刊的默认行为）
- *   pnpm publish --recent 7       过去 7 天（冷启动出第 1 期时用）
- *   pnpm publish --skip-translation
- *   pnpm publish --dry-run        只打印结果，不写文件
+ *   pnpm publish-issue                    接着上一期继续，截到本周一 00:00
+ *   pnpm publish-issue --recent 7          过去 7 天（冷启动出第 1 期时用）
+ *   pnpm publish-issue --skip-translation  跳过 DeepL
+ *   pnpm publish-issue --dry-run           打印结果，不写期号文件
  */
 
 const args = process.argv.slice(2)

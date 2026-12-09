@@ -7,8 +7,7 @@ export interface Source {
 }
 
 /**
- * 每日采集的单条原料。只有英文原文——翻译已挪到出刊时只翻入选条目，
- * 采集阶段不调用任何 API（见 CLAUDE.md「翻译时机」）。
+ * 每日采集的单条原料，只保存英文原文。DeepL 仅在组装期号时翻译入选条目。
  */
 export interface SnapshotItem {
   title: string

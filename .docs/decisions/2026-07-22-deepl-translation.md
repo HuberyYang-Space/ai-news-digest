@@ -9,7 +9,7 @@
 > ⚠️ 下文「实现细节」一节描述的是**当时**的方案：翻译发生在采集期的 `fetchSource()` 里。
 > 后来因为 DeepL Free 每月 50 万字符额度不够，翻译被整体挪到了出刊期、只对入选条目执行，
 > 相关文件（`sample-digest.ts`、`daily-digest.yml`）也已不存在。
-> **现役的翻译链路以 [`CLAUDE.md`](../../CLAUDE.md) 的「翻译」一节为准，不要照着本文改代码。**
+> **当前实现见 [翻译契约](../../AGENTS.md#翻译) 和 [组装流程](../../src/data/assemble-issue.ts)。**
 
 ## 背景 / 目标
 
@@ -19,7 +19,7 @@
 
 ## 已确认的决策
 
-通过讨论确认了以下两点（对应 AskUserQuestion 的回答）：
+通过讨论确认了以下两点：
 
 1. **翻译服务：DeepL Free API**（用户自行注册 key），而不是 MyMemory / Google 非官方接口等零配置方案——优先翻译质量和稳定性。
 2. **静态 UI 文案一起汉化**（日期行、页头 "Wire Digest"/"Daily AI Digest"、页脚聚合文案、空状态提示），不是只翻译新闻标题/摘要。
@@ -80,13 +80,13 @@ items.forEach((item, i) => {
 - `.gitignore` 新增 `.env` / `.env.local` / `.env.*.local`。
 - 新增 `.env.example`，内容为 `DEEPL_API_KEY=` 加一行注释说明去 DeepL 官网注册免费版 API key。
 - `.github/workflows/daily-digest.yml`：给 `pnpm build` 步骤加 `env: { DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }} }`。
-- **需要人工完成、无法由 Claude Code 代劳的部分**：
+- **人工配置步骤**
   1. 去 DeepL 官网注册 Free API，拿到 key（免费版每月 50 万字符额度，key 以 `:fx` 结尾，对应 `api-free.deepl.com` 这个 endpoint）。
   2. 把 key 加到 GitHub 仓库 Settings → Secrets → Actions，命名为 `DEEPL_API_KEY`。
   3. 本地想跑真实翻译验证的话，在项目根目录建 `.env`，写入同名变量。
   在 secret 配置好之前，CI 构建会一直成功，但内容保持英文（走的是"无 key 跳过翻译"的降级路径）。
 
-### 8. 更新 `CLAUDE.md`（项目文档）
+### 8. 同步项目维护说明
 在 Architecture 部分补充：翻译发生在 `fetchSource()` 里、`translate.ts` 的职责、`DEEPL_API_KEY` 环境变量要求、无 key/失败时的降级行为，让后续改动者一眼就能看懂这条路径，不用重新读代码。
 
 ## 涉及文件一览
@@ -102,11 +102,11 @@ items.forEach((item, i) => {
 | `.gitignore` | 忽略 `.env*` |
 | `.env.example` | 新增 |
 | `.github/workflows/daily-digest.yml` | 传入 `DEEPL_API_KEY` secret |
-| `CLAUDE.md` | 文档同步 |
+| 项目维护说明 | 文档同步 |
 
 ## 验证方式
 
 1. `pnpm lint` 通过。
 2. 本地建 `.env` 填入真实 key，跑 `pnpm build && pnpm preview`，浏览器里确认：标题/摘要是中文、日期行是中文格式、页头页脚空状态都是中文。
 3. 验证降级路径：临时清空/删掉 `.env` 里的 `DEEPL_API_KEY` 再跑一次 `pnpm build`，确认构建依然成功、内容回退成英文、控制台能看到警告日志。
-4. `grep` 一下 `dist/assets/*.js`，确认 `DEEPL_API_KEY` 明文和 DeepL 请求逻辑没有被打进客户端 bundle（沿用 CLAUDE.md 里对 `sample-digest.ts` 摇树验证的同款做法，这里额外多一层"密钥不能泄露到客户端"的意义）。
+4. `grep` 一下 `dist/assets/*.js`，确认 `DEEPL_API_KEY` 明文和 DeepL 请求逻辑没有被打进客户端 bundle（沿用示例数据的摇树验证方法）。
