@@ -1,6 +1,7 @@
 import type { Snapshot } from '../src/data/types'
 import assert from 'node:assert/strict'
 import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises'
+import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import process from 'node:process'
@@ -124,4 +125,32 @@ test('DeepL classification preserves input order and rejects incomplete response
   assert.deepEqual(await translateTexts(input), { texts: input, translated: false })
   fetchMock.mock.mockImplementation(async () => new Response(JSON.stringify({ translations: [{ text: '标题' }] })))
   assert.equal((await translateBatch(input)).status, 'retryable')
+})
+
+test('a source timeout closes the request that never finishes sending RSS', { timeout: 23000 }, async (t) => {
+  const { fetchSource } = await import('../src/data/fetch-sources')
+  let disconnected = false
+  const server = createServer((_request, response) => {
+    response.on('close', () => {
+      disconnected = true
+    })
+    response.writeHead(200, { 'Content-Type': 'application/rss+xml' })
+    response.write('<rss><channel>')
+  })
+  t.after(() => {
+    server.closeAllConnections()
+    server.close()
+  })
+  await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve))
+  const address = server.address()
+  assert(address && typeof address !== 'string')
+  const source = {
+    name: 'loopback feed',
+    category: 'test',
+    url: `http://127.0.0.1:${address.port}`,
+  }
+  const result = await fetchSource(source, false)
+  assert.match(result.error ?? '', /timed out/)
+  await new Promise(resolve => setTimeout(resolve, 300))
+  assert.equal(disconnected, true)
 })

@@ -12,7 +12,7 @@ const ITEMS_PER_SOURCE = 20
 const DESCRIPTION_MAX_LENGTH = 220
 const FETCH_TIMEOUT_MS = 20000
 
-const parser = new Parser({
+const parserOptions = {
   timeout: 15000,
   // rss-parser 默认发送 Accept: application/rss+xml，个别源（如 InfoQ）对这个
   // 过窄的 Accept 做严格内容协商，直接 406；放宽成更通用的 XML/通配写法。
@@ -20,7 +20,7 @@ const parser = new Parser({
     'User-Agent': 'Mozilla/5.0 (ai-news-digest RSS reader)',
     'Accept': 'application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.9, */*;q=0.8',
   },
-})
+}
 
 // XML 解析只会解码标准 XML 实体（amp/lt/gt/quot/apos）；不少 feed 把 HTML
 // 内容塞进 CDATA，里面的 &rsquo; &mdash; 等 HTML 实体不会被解码，若不处理会
@@ -85,7 +85,9 @@ export interface FetchSourceResult {
 }
 
 export async function fetchSource(source: Source, reportError = true): Promise<FetchSourceResult> {
+  const controller = new AbortController()
   try {
+    const parser = new Parser({ ...parserOptions, requestOptions: { signal: controller.signal } })
     const feed = await withTimeout(parser.parseURL(source.url), FETCH_TIMEOUT_MS)
     const seenLinks = new Set<string>()
     const items: SnapshotItem[] = (feed.items || [])
@@ -132,6 +134,10 @@ export async function fetchSource(source: Source, reportError = true): Promise<F
     if (reportError)
       console.warn(`[warn] failed to fetch "${source.name}" (${source.url}): ${message}`)
     return { items: [], error: message }
+  }
+  finally {
+    // rss-parser 超时时只结束 Promise，关闭底层连接才能让作业退出。
+    controller.abort()
   }
 }
 
