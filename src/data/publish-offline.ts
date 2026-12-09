@@ -1,7 +1,7 @@
 import type { Buffer } from 'node:buffer'
 import type { Issue } from './types'
 import { randomUUID } from 'node:crypto'
-import { mkdir, mkdtemp, readdir, readFile, readlink, rename, rm, stat, symlink, writeFile } from 'node:fs/promises'
+import { chmod, mkdir, mkdtemp, readdir, readFile, readlink, rename, rm, stat, symlink, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { checksum } from './exchange'
 import { hasCode, jsonBytes, writeOnce } from './file-io'
@@ -36,6 +36,19 @@ async function validateSite(directory: string, latest: number, numbers: number[]
     const file = await stat(join(directory, asset))
     if (!file.isFile() || !file.size)
       throw new Error(`Missing static asset ${asset}`)
+  }
+}
+
+async function grantStaticRead(directory: string): Promise<void> {
+  await chmod(directory, 0o755)
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const path = join(directory, entry.name)
+    if (entry.isDirectory())
+      await grantStaticRead(path)
+    else if (entry.isFile())
+      await chmod(path, 0o644)
+    else
+      throw new Error('Unexpected entry in the static build')
   }
 }
 
@@ -113,6 +126,8 @@ export async function publishOffline(
       await mkdir(buildRelease)
       await build(buildData, buildSite)
       await validateSite(buildSite, issue.number, numbers)
+      await grantStaticRead(buildSite)
+      await chmod(buildRelease, 0o751)
       await writeFile(join(buildRelease, 'release.json'), manifest)
       await rename(buildRelease, release)
     }

@@ -75,7 +75,7 @@ export async function readRemoteReceipt(sftp: Sftp, working: string, id: string)
     await sftp.batch([`get /receipts/${id}.json ${sftpPath(local)}`])
   }
   catch (error) {
-    if (error instanceof TransferError)
+    if (error instanceof TransferError && /not found|no such file/i.test(error.detail))
       return undefined
     throw error
   }
@@ -84,12 +84,12 @@ export async function readRemoteReceipt(sftp: Sftp, working: string, id: string)
 
 export async function putParts(sftp: Sftp, directory: string, id: string, promote: boolean): Promise<void> {
   const remote = `/inbox/${id}.part`
-  await retryTransfer(() => sftp.batch([
+  await sftp.batch([
     `-mkdir ${remote}`,
     `put ${sftpPath(join(directory, 'manifest.json'))} ${remote}/manifest.json`,
     `put ${sftpPath(join(directory, 'payload.json'))} ${remote}/payload.json`,
     ...(promote ? [`rename ${remote} /inbox/${id}.ready`] : []),
-  ]))
+  ])
 }
 
 export async function fetchRequest(sftp: Sftp, directory: string): Promise<void> {

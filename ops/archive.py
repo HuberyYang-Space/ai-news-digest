@@ -184,6 +184,21 @@ def fingerprint(path):
     return digest.hexdigest()
 
 
+def verify_published_files(active, entries):
+    archived = {entry["name"]: entry["sha256"] for entry in entries}
+    published = set()
+    for entry in active["files"]:
+        name = "issues/" + entry["file"]
+        if name in published or not DATA_FILE.fullmatch(name):
+            raise ValueError(f"Invalid path in the current release: {name}")
+        published.add(name)
+        if archived.get("data/" + name) != entry["sha256"]:
+            raise ValueError(f"Published issue absent or changed in the backup: {name}")
+    latest = f"issues/{active['issueNumber']:03d}.json"
+    if latest not in published:
+        raise ValueError("The current issue is missing from the release manifest")
+
+
 def backup(cutover):
     environment, root = server_root()
     backup_root = absolute_directory(os.environ.get("AI_WEEKLY_BACKUP_DIR", "/var/backups/ai-weekly")) / environment
@@ -228,6 +243,7 @@ def backup(cutover):
             "release": active["issueNumber"], "codeSha": active["codeVersion"],
             "archiveSha256": fingerprint(archive_path), "files": entries,
         }
+        verify_published_files(active, entries)
         checked_extract(archive_path, manifest, None)
         (temp / "manifest.json").write_bytes(encoded(manifest))
         if target.exists():
@@ -235,7 +251,9 @@ def backup(cutover):
             archive = target / "data.tar.gz"
             if existing.get("archiveSha256") != fingerprint(archive):
                 raise ValueError("The current day's backup failed verification")
-            checked_extract(archive, existing, None)
+            verified = Path(work) / "previous"
+            checked_extract(archive, existing, verified)
+            verify_published_files(read_json(verified / "release.json"), existing["files"])
             print(f"[backup] today's verified backup is already present: {target}")
             return
         os.rename(temp, target)
@@ -256,6 +274,7 @@ def restore(bundle, destination):
     with TemporaryDirectory(prefix=".restore-", dir=destination.parent) as work:
         checked_extract(archive, manifest, Path(work))
         release = read_json(Path(work) / "release.json")
+        verify_published_files(release, manifest["files"])
         if release.get("codeVersion") != manifest["codeSha"] or release.get("issueNumber") != manifest["release"]:
             raise ValueError("Restored release metadata does not match")
         os.rename(work, destination)

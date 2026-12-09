@@ -64,6 +64,11 @@ async function offer(pending: PendingIssue): Promise<void> {
   await writePacket(requests, createPacket('translation-request', pending.requestId, bytes))
 }
 
+async function clearPending(pending: PendingIssue): Promise<void> {
+  await rm(join(requests, `${pending.requestId}.ready`), { recursive: true, force: true })
+  await rm(pendingPath(layout))
+}
+
 async function advance(pending: PendingIssue, now: Date): Promise<void> {
   if (pending.probe) {
     if (!pending.frozenIssue)
@@ -108,8 +113,12 @@ const pending = await readOptionalJson<PendingIssue>(pendingPath(layout))
 if (mode === 'prepare' || mode === 'advance') {
   await receiveExchange(layout)
   const now = new Date()
-  const current = await readOptionalJson<PendingIssue>(pendingPath(layout))
-    ?? (mode === 'prepare' ? await prepare(now) : undefined)
+  let current = await readOptionalJson<PendingIssue>(pendingPath(layout))
+  if (current?.probe && now.toISOString() >= current.request.deadline) {
+    await clearPending(current)
+    current = undefined
+  }
+  current ??= mode === 'prepare' ? await prepare(now) : undefined
   if (current)
     await advance(current, now)
 }

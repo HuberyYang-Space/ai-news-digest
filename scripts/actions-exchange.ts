@@ -65,13 +65,16 @@ async function deliver(sftp: Sftp, working: string, packet: Packet): Promise<Rec
       throw new Error(`Receipt did not match the submitted packet ${id}`)
     return receipt
   }
-  const previous = await read()
-  if (previous)
-    return previous
-
-  const directory = await writePacket(working, packet)
   try {
-    await putParts(sftp, directory, id, true)
+    const previous = await retryTransfer(async () => {
+      const receipt = await read()
+      if (receipt)
+        return receipt
+      const directory = await writePacket(working, packet)
+      await putParts(sftp, directory, id, true)
+    })
+    if (previous)
+      return previous
   }
   catch (error) {
     if (!(error instanceof TransferError))
@@ -80,9 +83,15 @@ async function deliver(sftp: Sftp, working: string, packet: Packet): Promise<Rec
   }
   const deadline = Date.now() + 120000
   do {
-    const receipt = await read()
-    if (receipt)
-      return receipt
+    try {
+      const receipt = await read()
+      if (receipt)
+        return receipt
+    }
+    catch (error) {
+      if (!(error instanceof TransferError))
+        throw error
+    }
     if (Date.now() + 10000 >= deadline)
       break
     await setTimeout(10000)
@@ -230,6 +239,18 @@ async function probe(sftp: Sftp, working: string, runId: string, role: 'collect'
   if (receipt.status !== 'accepted' && receipt.status !== 'duplicate')
     throw new Error('Synthetic snapshot was not accepted')
   await putParts(sftp, directory, id, true)
+  const stop = Date.now() + 120000
+  do {
+    const entries = await sftp.batch(['ls -1 /inbox'])
+    if (!entries.includes(`${id}.ready`))
+      break
+    if (Date.now() + 10000 >= stop)
+      throw new Error('The retransmitted snapshot was not picked up')
+    await setTimeout(10000)
+  } while (Date.now() < stop)
+  const replay = await readRemoteReceipt(sftp, working, id)
+  if (replay?.manifestSha256 !== receipt.manifestSha256 || replay?.status !== receipt.status)
+    throw new Error('The retransmission did not preserve the original receipt')
   const corrupt = createPacket('snapshot', `probe-corrupt-${runId}`, jsonBytes(probeSnapshot), probeDate)
   corrupt.bytes = jsonBytes({ invalid: true })
   if ((await deliver(sftp, working, corrupt)).status !== 'rejected')
