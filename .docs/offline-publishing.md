@@ -12,7 +12,7 @@
 
 ## 运行、导入与备份
 
-- 从联网环境准备 Linux x64 版 Node 22、pnpm 11.22.0、锁定后的依赖 store 及 registry 元数据。服务器经校验后运行 pnpm install --offline --frozen-lockfile。代码入口位于 /srv/ai-weekly/code/ENV，应用环境文件位于 /etc/ai-weekly/ENV.env，配置 AI_WEEKLY_CODE_SHA、AI_WEEKLY_PNPM 和 AI_WEEKLY_LOCK。使用独立的 ai-weekly 系统账户，提供 Python 3.9 或以上、上海时区数据和应用可写的备份目录。 [pnpm 离线安装](https://pnpm.io/cli/install#--offline)
+- 从联网环境准备 Linux x64 版 Node 22、pnpm 11.22.0、锁定后的依赖 store 及 registry 元数据。服务器经校验后运行 pnpm install --offline --frozen-lockfile。代码入口位于 /srv/ai-weekly/code/ENV，应用环境文件位于 /etc/ai-weekly/ENV.env，配置 AI_WEEKLY_CODE_SHA、AI_WEEKLY_PNPM 和 AI_WEEKLY_LOCK。使用独立的 ai-weekly 系统账户，提供 Python 3.9 或以上、上海时区数据和应用可写的备份目录。出刊环境文件设 TZ=UTC，沿用旧 runner 的文章日期格式，刊期窗与定时器继续使用北京时间。 [pnpm 离线安装](https://pnpm.io/cli/install#--offline)
 - 以固定的默认分支 SHA 执行 [归档工具](../ops/archive.py) 的 export SOURCE_SHA DESTINATION，把目录传到服务器后，在应用锁下执行 import SOURCE_SHA BUNDLE。快照与期号原件逐文件验哈希。正式切换时在保留切换前备份和暂停旧写入后，用最终 SHA 导入增量。--final 允许以旧公开档案覆写冲突。
 - 在同一应用锁下，使用 [出刊入口](../scripts/publish-site.ts) 的 rebuild-archived 从归档验证站点。stage 使用 /srv/ai-weekly/stage/web/ai-news-digest。正式数据与站点指针分别位于 /srv/ai-weekly/data 和 /srv/ai-weekly/web。
 - 先启用收件 timer 并核对收件服务成功。验收首次合成交接时，用 stage 的出刊入口执行 probe 生成待译请求，完成真实 runner 测试后执行 clear-probe。及时核对请求、认领和译文回执。合成请求一小时后自动清理，合成输入及诊断留在私有状态目录。
