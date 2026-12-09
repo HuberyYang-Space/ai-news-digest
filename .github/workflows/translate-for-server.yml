@@ -1,0 +1,50 @@
+name: Translate selected batches
+
+on:
+  schedule:
+    - cron: '43 0 * * 1'
+    - cron: '23,43 1 * * 1'
+  workflow_dispatch:
+    inputs:
+      probe:
+        type: boolean
+        description: 仅在 stage 运行合成交接验收
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ai-weekly-translate
+  cancel-in-progress: false
+
+jobs:
+  translate:
+    if: ${{ github.ref == 'refs/heads/main' && (vars.AI_WEEKLY_EXCHANGE_ENV == 'stage' || vars.AI_WEEKLY_EXCHANGE_ENV == 'production') && (!inputs.probe || vars.AI_WEEKLY_EXCHANGE_ENV == 'stage') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    environment: ai-weekly-${{ vars.AI_WEEKLY_EXCHANGE_ENV }}-translate
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11.22.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Translate selected batches
+        env:
+          AI_WEEKLY_ROLE: translate
+          AI_WEEKLY_EXCHANGE_ENV: ${{ vars.AI_WEEKLY_EXCHANGE_ENV }}
+          AI_WEEKLY_SFTP_HOST: ${{ vars.AI_WEEKLY_SFTP_HOST }}
+          AI_WEEKLY_SFTP_PORT: ${{ vars.AI_WEEKLY_SFTP_PORT }}
+          AI_WEEKLY_SFTP_USER: ${{ vars.AI_WEEKLY_SFTP_USER }}
+          AI_WEEKLY_SFTP_KEY: ${{ secrets.AI_WEEKLY_SFTP_KEY }}
+          AI_WEEKLY_SFTP_KNOWN_HOSTS: ${{ vars.AI_WEEKLY_SFTP_KNOWN_HOSTS }}
+          DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
+          EXCHANGE_MODE: ${{ inputs.probe && 'probe' || 'translate' }}
+        run: node --import tsx scripts/actions-exchange.ts "$EXCHANGE_MODE"

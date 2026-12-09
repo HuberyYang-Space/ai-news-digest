@@ -1,9 +1,11 @@
 import { existsSync, readdirSync } from 'node:fs'
+import { isAbsolute, join } from 'node:path'
 import process from 'node:process'
 import vue from '@vitejs/plugin-vue'
 import Icons from 'unplugin-icons/vite'
 import { defineConfig } from 'vite'
 import vueDevTools from 'vite-plugin-vue-devtools'
+import { resolveContentRoot } from './src/data/content-paths'
 
 // Vite 的 loadEnv 只把 VITE_ 前缀的变量暴露给 import.meta.env，不会把 .env
 // 写回真正的 process.env——而翻译逻辑读的是 process.env.DEEPL_API_KEY（CI 里
@@ -23,7 +25,7 @@ catch {
  * 得在这里把 content/issues/ 下的文件列出来告诉它。
  */
 function issueRoutes(): string[] {
-  const dir = new URL('./content/issues/', import.meta.url)
+  const dir = join(resolveContentRoot(), 'issues')
   if (!existsSync(dir))
     return []
   return readdirSync(dir)
@@ -31,7 +33,12 @@ function issueRoutes(): string[] {
     .map(name => `/issues/${Number.parseInt(name, 10)}/`)
 }
 
+const outDir = process.env.AI_WEEKLY_DIST_DIR
+if (outDir !== undefined && !isAbsolute(outDir))
+  throw new Error('AI_WEEKLY_DIST_DIR must be an absolute path')
+
 export default defineConfig({
+  build: { outDir },
   base: '/ai-news-digest/',
   plugins: [vue(), vueDevTools(), Icons({ compiler: 'vue3' })],
   ssgOptions: {

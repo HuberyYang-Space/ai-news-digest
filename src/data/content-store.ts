@@ -1,23 +1,16 @@
 import type { DateWindow } from './build-issue'
 import type { Issue, IssueSummary, Snapshot, SnapshotItem } from './types'
 import { existsSync } from 'node:fs'
-import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
+import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import process from 'node:process'
 import { renderableSections } from './claude-links'
+import { resolveContentRoot } from './content-paths'
+import { jsonBytes, writeAtomic } from './file-io'
 
 /**
  * content/ 的读写。**仅限构建期/脚本使用**——依赖 node:fs，绝不能进客户端
  * bundle（引用方必须走动态 import，见 src/data/load-content.ts）。
  */
-
-// 用 cwd 而不是 import.meta.url 定位仓库根：SSR 构建会把这个模块打包进
-// .vite-ssg-temp/<hash>/assets/ 下，相对 import.meta.url 往上数就落到了临时
-// 目录里，content/ 一个文件都读不到（页面会静默渲染成「还没有发布任何一期」）。
-// pnpm 脚本和 vite 构建都从仓库根运行，cwd 是可靠的。
-const REPO_ROOT = process.cwd()
-const SNAPSHOTS_DIR = join(REPO_ROOT, 'content/snapshots')
-const ISSUES_DIR = join(REPO_ROOT, 'content/issues')
 
 const DAY_MS = 24 * 60 * 60 * 1000
 const CST_OFFSET_MS = 8 * 60 * 60 * 1000
@@ -28,16 +21,16 @@ export function cstDateStamp(date: Date = new Date()): string {
 }
 
 export async function writeSnapshot(snapshot: Snapshot, date: Date = new Date()): Promise<string> {
-  await mkdir(SNAPSHOTS_DIR, { recursive: true })
-  const path = join(SNAPSHOTS_DIR, `${cstDateStamp(date)}.json`)
-  await writeFile(path, `${JSON.stringify(snapshot, null, 2)}\n`, 'utf8')
+  const path = join(resolveContentRoot(), 'snapshots', `${cstDateStamp(date)}.json`)
+  await writeAtomic(path, jsonBytes(snapshot))
   return path
 }
 
 async function listSnapshotFiles(): Promise<string[]> {
-  if (!existsSync(SNAPSHOTS_DIR))
+  const directory = join(resolveContentRoot(), 'snapshots')
+  if (!existsSync(directory))
     return []
-  const entries = await readdir(SNAPSHOTS_DIR)
+  const entries = await readdir(directory)
   return entries.filter(name => /^\d{4}-\d{2}-\d{2}\.json$/.test(name)).sort()
 }
 
@@ -59,7 +52,7 @@ export async function readSnapshotItems(window: DateWindow): Promise<SnapshotIte
 
   const items: SnapshotItem[] = []
   for (const file of files) {
-    const raw = await readFile(join(SNAPSHOTS_DIR, file), 'utf8')
+    const raw = await readFile(join(resolveContentRoot(), 'snapshots', file), 'utf8')
     const snapshot = JSON.parse(raw) as Snapshot
     items.push(...snapshot.items)
   }
@@ -72,21 +65,21 @@ function issueFileName(number: number): string {
 }
 
 async function listIssueFiles(): Promise<string[]> {
-  if (!existsSync(ISSUES_DIR))
+  const directory = join(resolveContentRoot(), 'issues')
+  if (!existsSync(directory))
     return []
-  const entries = await readdir(ISSUES_DIR)
+  const entries = await readdir(directory)
   return entries.filter(name => /^\d+\.json$/.test(name))
 }
 
 export async function writeIssue(issue: Issue): Promise<string> {
-  await mkdir(ISSUES_DIR, { recursive: true })
-  const path = join(ISSUES_DIR, issueFileName(issue.number))
-  await writeFile(path, `${JSON.stringify(issue, null, 2)}\n`, 'utf8')
+  const path = join(resolveContentRoot(), 'issues', issueFileName(issue.number))
+  await writeAtomic(path, jsonBytes(issue))
   return path
 }
 
 export async function readIssue(number: number): Promise<Issue | null> {
-  const path = join(ISSUES_DIR, issueFileName(number))
+  const path = join(resolveContentRoot(), 'issues', issueFileName(number))
   if (!existsSync(path))
     return null
   return JSON.parse(await readFile(path, 'utf8')) as Issue

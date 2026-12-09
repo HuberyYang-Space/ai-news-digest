@@ -1,0 +1,10 @@
+[Unit]
+Description=AI weekly intake schedule (%i)
+
+[Timer]
+OnCalendar=*-*-* *:*:00 Asia/Shanghai
+AccuracySec=1s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

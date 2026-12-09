@@ -84,7 +84,7 @@ export interface FetchSourceResult {
   error: string | null
 }
 
-export async function fetchSource(source: Source): Promise<FetchSourceResult> {
+export async function fetchSource(source: Source, reportError = true): Promise<FetchSourceResult> {
   try {
     const feed = await withTimeout(parser.parseURL(source.url), FETCH_TIMEOUT_MS)
     const seenLinks = new Set<string>()
@@ -129,7 +129,8 @@ export async function fetchSource(source: Source): Promise<FetchSourceResult> {
   }
   catch (err) {
     const message = errorMessage(err)
-    console.warn(`[warn] failed to fetch "${source.name}" (${source.url}): ${message}`)
+    if (reportError)
+      console.warn(`[warn] failed to fetch "${source.name}" (${source.url}): ${message}`)
     return { items: [], error: message }
   }
 }
@@ -140,9 +141,9 @@ export async function fetchSource(source: Source): Promise<FetchSourceResult> {
  * 单源失败被 fetchSource 内部吞掉并记进 errors，不会让整次采集失败——
  * 延续「一个坏源不拖垮全局」的既有哲学。
  */
-export async function collectSnapshot(): Promise<Snapshot> {
+export async function collectSnapshot({ reportError = true } = {}): Promise<Snapshot> {
   const sources = sourcesData as Source[]
-  const results = await Promise.all(sources.map(fetchSource))
+  const results = await Promise.all(sources.map(source => fetchSource(source, reportError)))
 
   const items: SnapshotItem[] = []
   const errors: SnapshotSourceError[] = []
