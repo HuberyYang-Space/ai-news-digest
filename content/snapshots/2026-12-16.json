@@ -1,6 +1,30 @@
 {
-  "collectedAt": "2026-12-15T16:51:40.681Z",
+  "collectedAt": "2026-12-16T10:13:30.827Z",
   "items": [
+    {
+      "title": "The judgement bubble",
+      "link": "https://openai.com/index/the-judgement-bubble",
+      "description": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI.",
+      "pubDate": "2026-12-15T18:00:00.000Z",
+      "source": "OpenAI Blog",
+      "category": "官方/实验室"
+    },
+    {
+      "title": "Dynamic Weird Machine Programming",
+      "link": "https://openai.com/index/dynamic-weird-machine-programming",
+      "description": "OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Some flaws may be more reliably exploitable than previously thought.",
+      "pubDate": "2026-12-15T18:00:00.000Z",
+      "source": "OpenAI Blog",
+      "category": "官方/实验室"
+    },
+    {
+      "title": "How Meesho lets AI clear low-risk pull requests",
+      "link": "https://openai.com/business/customer-stories/meesho-code-review-codex",
+      "description": "Built with GPT‑6.1 Sol and the Codex SDK, Meesho’s code review system checks for proven bugs and flags higher-risk changes for human review.",
+      "pubDate": "2026-12-15T08:00:00.000Z",
+      "source": "OpenAI Blog",
+      "category": "官方/实验室"
+    },
     {
       "title": "AI use is accelerating. So is the gap between companies.",
       "link": "https://openai.com/index/enterprise-ai-in-2027",
@@ -42,9 +66,9 @@
       "category": "官方/实验室"
     },
     {
-      "title": "How teams across MIXI build software with Codex",
-      "link": "https://openai.com/business/customer-stories/mixi-codex",
-      "description": "MIXI uses Codex to test mobile games and build tools across teams. One employee who had never coded connected a robot to a sensor for a trial in about a week.",
+      "title": "Ollive AI keeps agents in check with the Decisions API and Codex",
+      "link": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
+      "description": "Ollive AI is building an insurance layer for AI liability using the Decisions API to flag potential violations and Codex to test fixes.",
       "pubDate": "2026-12-14T00:00:00.000Z",
       "source": "OpenAI Blog",
       "category": "官方/实验室"
@@ -58,9 +82,9 @@
       "category": "官方/实验室"
     },
     {
-      "title": "Ollive AI keeps agents in check with the Decisions API and Codex",
-      "link": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
-      "description": "Ollive AI is building an insurance layer for AI liability using the Decisions API to flag potential violations and Codex to test fixes.",
+      "title": "How teams across MIXI build software with Codex",
+      "link": "https://openai.com/business/customer-stories/mixi-codex",
+      "description": "MIXI uses Codex to test mobile games and build tools across teams. One employee who had never coded connected a robot to a sensor for a trial in about a week.",
       "pubDate": "2026-12-14T00:00:00.000Z",
       "source": "OpenAI Blog",
       "category": "官方/实验室"
@@ -138,27 +162,27 @@
       "category": "官方/实验室"
     },
     {
-      "title": "Scaling a coordinated response to critical vulnerabilities",
-      "link": "https://openai.com/index/vulnerability-response-with-ai",
-      "description": "Learn how OpenAI uses Codex to coordinate vulnerability response, assess risks across software products, and test defenses before patches are available.",
-      "pubDate": "2026-12-08T18:00:00.000Z",
-      "source": "OpenAI Blog",
+      "title": "Lyria 4: Evolving music generation into co-production",
+      "link": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+      "description": "",
+      "pubDate": "2026-12-15T18:01:30.000Z",
+      "source": "Google DeepMind Blog",
       "category": "官方/实验室"
     },
     {
-      "title": "Perplexity builds and secures AI search with Codex and Daybreak",
-      "link": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
-      "description": "See how Perplexity users complete complex tasks with GPT-6 Astra and GPT-6 Sol, while its engineers build software with Codex and Daybreak.",
-      "pubDate": "2026-12-08T08:00:00.000Z",
-      "source": "OpenAI Blog",
+      "title": "How Gemini 4 is helping scientists accelerate their research",
+      "link": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
+      "description": "",
+      "pubDate": "2026-12-15T17:53:30.000Z",
+      "source": "Google DeepMind Blog",
       "category": "官方/实验室"
     },
     {
-      "title": "Millennium expands access to OpenAI models and expertise",
-      "link": "https://openai.com/index/millennium-expands-openai-access",
-      "description": "Millennium is expanding access to ChatGPT and Codex under a multiyear agreement. OpenAI engineers will continue working with the investment firm’s teams.",
-      "pubDate": "2026-12-08T05:00:00.000Z",
-      "source": "OpenAI Blog",
+      "title": "Gemini Decision 2: A frontier decision model",
+      "link": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+      "description": "",
+      "pubDate": "2026-12-15T09:55:26.000Z",
+      "source": "Google DeepMind Blog",
       "category": "官方/实验室"
     },
     {
@@ -298,27 +322,11 @@
       "category": "官方/实验室"
     },
     {
-      "title": "Gemini Omni 1.2 Flash: Fast and cost-effective with longer clips",
-      "link": "https://deepmind.google/blog/gemini-omni-12-flash-fast-and-cost-effective-with-longer-clips/",
+      "title": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
+      "link": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
       "description": "",
-      "pubDate": "2026-11-05T17:05:16.000Z",
-      "source": "Google DeepMind Blog",
-      "category": "官方/实验室"
-    },
-    {
-      "title": "Agentic cheminformatics with Google Antigravity",
-      "link": "https://deepmind.google/blog/agentic-cheminformatics-with-google-antigravity/",
-      "description": "Learn how Google Antigravity and our Cheminformatics Skills accelerate drug discovery workflows, search compounds, and propose novel rigidified macrocycles.",
-      "pubDate": "2026-11-03T17:01:49.000Z",
-      "source": "Google DeepMind Blog",
-      "category": "官方/实验室"
-    },
-    {
-      "title": "Speeding up planning decisions with AI",
-      "link": "https://deepmind.google/blog/speeding-up-planning-decisions-with-ai/",
-      "description": "Google DeepMind and UK government work together to reduce planning assessment times",
-      "pubDate": "2026-10-30T14:18:30.000Z",
-      "source": "Google DeepMind Blog",
+      "pubDate": "2026-12-15T18:00:53.000Z",
+      "source": "Hugging Face Blog",
       "category": "官方/实验室"
     },
     {
@@ -334,6 +342,14 @@
       "link": "https://huggingface.co/blog/ibm-research/rad-tfm",
       "description": "",
       "pubDate": "2026-12-15T15:13:08.000Z",
+      "source": "Hugging Face Blog",
+      "category": "官方/实验室"
+    },
+    {
+      "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
+      "link": "https://huggingface.co/blog/diffusersjs",
+      "description": "",
+      "pubDate": "2026-12-15T00:00:00.000Z",
       "source": "Hugging Face Blog",
       "category": "官方/实验室"
     },
@@ -358,14 +374,6 @@
       "link": "https://huggingface.co/blog/hf-s3ream",
       "description": "",
       "pubDate": "2026-12-11T00:00:00.000Z",
-      "source": "Hugging Face Blog",
-      "category": "官方/实验室"
-    },
-    {
-      "title": "The Open Data Behind Nemotron Models",
-      "link": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
-      "description": "",
-      "pubDate": "2026-12-10T19:15:09.000Z",
       "source": "Hugging Face Blog",
       "category": "官方/实验室"
     },
@@ -474,14 +482,6 @@
       "category": "官方/实验室"
     },
     {
-      "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
-      "link": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
-      "description": "",
-      "pubDate": "2026-11-30T15:10:01.000Z",
-      "source": "Hugging Face Blog",
-      "category": "官方/实验室"
-    },
-    {
       "title": "How GitHub Copilot Fusion can save energy on coding agent tasks",
       "link": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
       "description": "In a new analysis with Microsoft's AI for Good Lab, Copilot Fusion used an estimated 41% less energy per attempt than the runner-up on Terminal-Bench 4.1. The post How GitHub Copilot Fusion can save energy on coding…",
@@ -562,9 +562,65 @@
       "category": "官方/实验室"
     },
     {
+      "title": "Meta brings Muse to India after forcing Instinct off WhatsApp",
+      "link": "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
+      "description": "Muse app will be available only on iOS in India at launch",
+      "pubDate": "2026-12-16T03:42:00.000Z",
+      "source": "TechCrunch AI",
+      "category": "科技媒体"
+    },
+    {
+      "title": "Allstate finally admits massive tech outage was caused by AI-driven cyberattacks",
+      "link": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
+      "description": "The insurance giant says it's still investigating the scope and impact of the incident but insists that it doesn't expect a material financial impact.",
+      "pubDate": "2026-12-15T23:48:41.000Z",
+      "source": "TechCrunch AI",
+      "category": "科技媒体"
+    },
+    {
+      "title": "Goodfire, one of OpenAI’s safety auditors, raises $200M at $2.1B valuation",
+      "link": "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/",
+      "description": "Goodfire, launched in 2024, was one of a handful just hired by OpenAI to help it better understand (and control) the powerful models that it creates.",
+      "pubDate": "2026-12-15T23:35:00.000Z",
+      "source": "TechCrunch AI",
+      "category": "科技媒体"
+    },
+    {
+      "title": "Nvidia is latest to challenge Jev with its first open weight decision model",
+      "link": "https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/",
+      "description": "While much of the world is still pondering the Nvidia CEO's fall from grace, its employees remain working away, shipping products, including its first decision model.",
+      "pubDate": "2026-12-15T21:34:10.000Z",
+      "source": "TechCrunch AI",
+      "category": "科技媒体"
+    },
+    {
+      "title": "A new kind of cyberattack is targeting coding agents",
+      "link": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/",
+      "description": "The virus works by altering a target's configuration files, which are read every time an AI agent begins a session.",
+      "pubDate": "2026-12-15T20:49:47.000Z",
+      "source": "TechCrunch AI",
+      "category": "科技媒体"
+    },
+    {
+      "title": "Will a cuter robot get physical AI into homes faster?",
+      "link": "https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/",
+      "description": "Tuesday Labs is betting that a cute and relatable robot will get into homes faster than something that looks like the Terminator.",
+      "pubDate": "2026-12-15T20:28:45.000Z",
+      "source": "TechCrunch AI",
+      "category": "科技媒体"
+    },
+    {
+      "title": "AI agents are running into a busywork problem",
+      "link": "https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem/",
+      "description": "AI agent swarms have accomplished incredible things, but it can be hard to tell how much they’re actually getting done.",
+      "pubDate": "2026-12-15T19:48:51.000Z",
+      "source": "TechCrunch AI",
+      "category": "科技媒体"
+    },
+    {
       "title": "Nvidia reportedly pauses AI chip shipments to China",
       "link": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/",
-      "description": "Nvidia is pausing shipments of several AI chips to China, even though it is technically permitted to sell these chips under current U.S. export control laws.",
+      "description": "Nvidia is pausing shipments of several AI chips to China, even though it is technically permitted to sell these chips under current U.S. export-control laws.",
       "pubDate": "2026-12-15T15:11:14.000Z",
       "source": "TechCrunch AI",
       "category": "科技媒体"
@@ -580,7 +636,7 @@
     {
       "title": "UK’s CMA orders WhatsApp to allow other AI agents after it blocked Instinct",
       "link": "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/",
-      "description": "CMA said that Meta has to allow rival agents on WhatsApp while its investigation continues",
+      "description": "CMA said that Meta has to allow rival agents on WhatsApp while its investigation continues.",
       "pubDate": "2026-12-15T12:41:58.000Z",
       "source": "TechCrunch AI",
       "category": "科技媒体"
@@ -588,7 +644,7 @@
     {
       "title": "Claude now lets you create widgets on iOS and Android",
       "link": "https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android/",
-      "description": "Claude now lets you create custom widgets for your iOS and Android devices — essentially mini-apps that run on your device that you don't have to submit to an app store.",
+      "description": "The company says users can simply describe the widget to Claude, and it'll put one together for you.",
       "pubDate": "2026-12-15T12:24:20.000Z",
       "source": "TechCrunch AI",
       "category": "科技媒体"
@@ -662,62 +718,6 @@
       "link": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/",
       "description": "Anthropic asked 490,074 Claude and Claude Code users about how AI has affected their lives and what they want from the company.",
       "pubDate": "2026-12-13T19:33:17.000Z",
-      "source": "TechCrunch AI",
-      "category": "科技媒体"
-    },
-    {
-      "title": "There’s more to the AI Viking slop that’s circulating on the internet",
-      "link": "https://techcrunch.com/2026/12/13/theres-more-to-the-ai-viking-slop-thats-circulating-on-the-internet/",
-      "description": "These videos echo Viking-inspired imagery that lingers around far-right political movements.",
-      "pubDate": "2026-12-13T16:00:00.000Z",
-      "source": "TechCrunch AI",
-      "category": "科技媒体"
-    },
-    {
-      "title": "Researchers found that video games like Tetris can hinder AI cyberattacks",
-      "link": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
-      "description": "Researchers identified an unusual tool that could help combat the growing threat of AI-powered cyberattacks.",
-      "pubDate": "2026-12-13T15:00:00.000Z",
-      "source": "TechCrunch AI",
-      "category": "科技媒体"
-    },
-    {
-      "title": "Google may have paused its work with data-labeling startup Mercor",
-      "link": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/",
-      "description": "The news is ostensibly unrelated to accusations about Mercor's business in China.",
-      "pubDate": "2026-12-12T20:50:56.000Z",
-      "source": "TechCrunch AI",
-      "category": "科技媒体"
-    },
-    {
-      "title": "Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers",
-      "link": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
-      "description": "Former OpenAI and Anthropic safety employees are pushing for legislation to slow frontier AI development, citing concerns that competitive pressures inside the labs have undermined efforts to ensure AI safety.",
-      "pubDate": "2026-12-12T18:00:00.000Z",
-      "source": "TechCrunch AI",
-      "category": "科技媒体"
-    },
-    {
-      "title": "OpenAI reportedly sees major revenue slowdown",
-      "link": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
-      "description": "OpenAI reportedly missed most of its revenue targets in November.",
-      "pubDate": "2026-12-12T17:27:55.000Z",
-      "source": "TechCrunch AI",
-      "category": "科技媒体"
-    },
-    {
-      "title": "Zoox co-founder’s newest project is a shape-shifting delivery robot",
-      "link": "https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot/",
-      "description": "Hyprlabs, the company co-founded by Tim Kentley-Klay, says it's committed to a business model that eliminates delivery fees for customers.",
-      "pubDate": "2026-12-12T00:11:21.000Z",
-      "source": "TechCrunch AI",
-      "category": "科技媒体"
-    },
-    {
-      "title": "SpaceX is building a 64-foot wall around its data center. Will it stop complaints?",
-      "link": "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/",
-      "description": "SpaceX's Colossus data centers have been the target of lawsuits claiming they're noise nuisances. Maybe a wall will fix things?",
-      "pubDate": "2026-12-11T20:57:05.000Z",
       "source": "TechCrunch AI",
       "category": "科技媒体"
     },
@@ -799,6 +799,22 @@
       "description": "The golden rule of good design is: The most sophisticated solutions are almost invisible. A well-designed transit system gets riders where they need to go without asking them to decipher cryptic signage. A thoughtfully…",
       "pubDate": "2026-12-03T14:00:00.000Z",
       "source": "MIT Technology Review (AI)",
+      "category": "科技媒体"
+    },
+    {
+      "title": "Wikipedia’s AI woes: Hardware demand triples costs, while scraping strains servers",
+      "link": "https://arstechnica.com/gadgets/2026/12/wikipedia-publishers-hardware-costs-tripled-as-ai-data-centers-drive-up-prices/",
+      "description": "The Wikimedia Foundation must now pay more to operate 2,500 of its own servers.",
+      "pubDate": "2026-12-15T18:49:20.000Z",
+      "source": "Ars Technica AI",
+      "category": "科技媒体"
+    },
+    {
+      "title": "Google announces Lyria 4 music AI with more \"creative control\"",
+      "link": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/",
+      "description": "The DeepMind team believes Lyria 4 can be an element of your creative expression.",
+      "pubDate": "2026-12-15T18:00:31.000Z",
+      "source": "Ars Technica AI",
       "category": "科技媒体"
     },
     {
@@ -946,19 +962,11 @@
       "category": "科技媒体"
     },
     {
-      "title": "Forget the hyperbole. Here's what Anthropic's encryption paper really means.",
-      "link": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/",
-      "description": "New algorithm is wildly impractical. Here's why it matters anyway.",
-      "pubDate": "2026-12-01T19:17:08.000Z",
-      "source": "Ars Technica AI",
-      "category": "科技媒体"
-    },
-    {
-      "title": "February's Steam Next Fest is canceled as Valve is swamped by AI slop",
-      "link": "https://arstechnica.com/gaming/2026/11/valve-cancels-its-next-steam-next-fest-amid-a-glut-of-ai-aided-demos/",
-      "description": "Platform review process can't keep up with \"the recent substantial increase in games.\"",
-      "pubDate": "2026-11-30T22:19:21.000Z",
-      "source": "Ars Technica AI",
+      "title": "Article: Building Privacy-Aware MCP Servers: An Engineering Runbook",
+      "link": "https://www.infoq.com/articles/privacy-aware-mcp-servers-runbook/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "description": "This article examines privacy risks in MCP servers that return more personal data than a task requires. It presents a six-stage runbook covering classification, purpose-scoped tools, response schemas and limits,…",
+      "pubDate": "2026-12-16T09:00:00.000Z",
+      "source": "InfoQ AI, ML & Data Eng",
       "category": "科技媒体"
     },
     {
@@ -1074,171 +1082,211 @@
       "category": "科技媒体"
     },
     {
-      "title": "OpenAI Builds AI-Powered Performance Factory to Keep ChatGPT Running Fast",
-      "link": "https://www.infoq.com/news/2026/12/openai-performance-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-      "description": "OpenAI has developed an autonomous performance engineering system that uses Codex agents to investigate and help resolve performance regressions across ChatGPT. By Craig Risi",
-      "pubDate": "2026-12-08T12:00:00.000Z",
-      "source": "InfoQ AI, ML & Data Eng",
-      "category": "科技媒体"
-    },
-    {
-      "title": "AI-written diatribes against AI",
-      "link": "https://albert.cx/20261215-ai-diatribes-against-ai",
-      "description": "Article URL: https://albert.cx/20261215-ai-diatribes-against-ai Comments URL: https://news.ycombinator.com/item?id=50907115 Points: 1 # Comments: 0",
-      "pubDate": "2026-12-15T16:41:55.000Z",
+      "title": "Show HN: Scalix Desktop – AI workspace with inline browser Take Over and BYOK",
+      "link": "https://scalix.world/desktop",
+      "description": "Article URL: https://scalix.world/desktop Comments URL: https://news.ycombinator.com/item?id=50917039 Points: 1 # Comments: 0",
+      "pubDate": "2026-12-16T09:38:27.000Z",
       "source": "Hacker News (AI)",
       "category": "社区/独立博客"
     },
     {
-      "title": "Is Your AI Employee Struggling? Try Saying 'I Love You'",
-      "link": "https://www.wired.com/story/is-your-ai-employee-struggling-try-saying-i-love-you/",
-      "description": "Article URL: https://www.wired.com/story/is-your-ai-employee-struggling-try-saying-i-love-you/ Comments URL: https://news.ycombinator.com/item?id=50907011 Points: 2 # Comments: 1",
-      "pubDate": "2026-12-15T16:35:50.000Z",
+      "title": "Tricking offensive AI agents into wasting time playing video games slows attacks",
+      "link": "https://www.helpnetsecurity.com/2026/12/11/ai-agents-video-games-distractions/",
+      "description": "Article URL: https://www.helpnetsecurity.com/2026/12/11/ai-agents-video-games-distractions/ Comments URL: https://news.ycombinator.com/item?id=50917034 Points: 3 # Comments: 1",
+      "pubDate": "2026-12-16T09:37:40.000Z",
       "source": "Hacker News (AI)",
       "category": "社区/独立博客"
     },
     {
-      "title": "Meta promoted AI with dead 13-year-old-boy's photo six days after apology",
-      "link": "https://www.dailymail.com/news/article-16370259/Meta-promoted-AI-dead-boys-photo.html",
-      "description": "Article URL: https://www.dailymail.com/news/article-16370259/Meta-promoted-AI-dead-boys-photo.html Comments URL: https://news.ycombinator.com/item?id=50906959 Points: 4 # Comments: 3",
-      "pubDate": "2026-12-15T16:32:14.000Z",
+      "title": "Show HN: Reactifact – typed artifacts and receipts for auditable AI agents",
+      "link": "https://github.com/bzdvdn/reactifact",
+      "description": "Article URL: https://github.com/bzdvdn/reactifact Comments URL: https://news.ycombinator.com/item?id=50916921 Points: 2 # Comments: 0",
+      "pubDate": "2026-12-16T09:21:31.000Z",
       "source": "Hacker News (AI)",
       "category": "社区/独立博客"
     },
     {
-      "title": "Minutes to 15 Seconds for 1 Cent a Run: Rebuilding CI for AI Coding Agents",
-      "link": "https://servletcloud.github.io/blog/2026/12/15/rebuilding-ci-for-ai-coding-agents.html",
-      "description": "Article URL: https://servletcloud.github.io/blog/2026/12/15/rebuilding-ci-for-ai-coding-agents.html Comments URL: https://news.ycombinator.com/item?id=50906946 Points: 2 # Comments: 1",
-      "pubDate": "2026-12-15T16:31:26.000Z",
+      "title": "Cyberattacks are ravaging the world. And AI is just getting started",
+      "link": "https://www.cnn.com/2026/12/13/tech/global-cyberattacks-ai-intl-hnk",
+      "description": "Article URL: https://www.cnn.com/2026/12/13/tech/global-cyberattacks-ai-intl-hnk Comments URL: https://news.ycombinator.com/item?id=50916623 Points: 3 # Comments: 0",
+      "pubDate": "2026-12-16T08:37:38.000Z",
       "source": "Hacker News (AI)",
       "category": "社区/独立博客"
     },
     {
-      "title": "Generative AI and Unemployment [pdf]",
-      "link": "https://www.urpp-equality.uzh.ch/dam/jcr:c3eb31e1-95cf-40d9-91d2-8b696fcb51a9/105_DEKMS-Unemployment.pdf",
-      "description": "Article URL: https://www.urpp-equality.uzh.ch/dam/jcr:c3eb31e1-95cf-40d9-91d2-8b696fcb51a9/105_DEKMS-Unemployment.pdf Comments URL: https://news.ycombinator.com/item?id=50906877 Points: 2 # Comments: 0",
-      "pubDate": "2026-12-15T16:26:09.000Z",
+      "title": "Trump expresses openness to holding AI guardrail talks but denies urgency for",
+      "link": "https://www.euronews.com/2026/12/16/trump-expresses-openness-to-holding-ai-guardrail-talks-but-denies-urgency-for-overregulati",
+      "description": "Article URL: https://www.euronews.com/2026/12/16/trump-expresses-openness-to-holding-ai-guardrail-talks-but-denies-urgency-for-overregulati Comments URL: https://news.ycombinator.com/item?id=50916495 Points: 2 #…",
+      "pubDate": "2026-12-16T08:22:45.000Z",
       "source": "Hacker News (AI)",
       "category": "社区/独立博客"
     },
     {
-      "title": "Show HN: Kavach AI – Local AST security scanner with 0.83% FPR and Git patches",
-      "link": "https://github.com/rajrajak99/kavach-ai",
-      "description": "Hey HN, I built Kavach AI (Apache-2.0, https://github.com/rajrajak99/kavach-ai) because most SAST tools I tried in CI either took 30-60+ seconds per run, uploaded source code to external clouds, or spammed pull requests…",
-      "pubDate": "2026-12-15T16:23:46.000Z",
+      "title": "When Google's AI Told a Teen to Cut Off Her Parents",
+      "link": "https://www.wsj.com/tech/ai/when-googles-ai-told-a-teen-to-cut-off-her-parents-284f8a6d",
+      "description": "Article URL: https://www.wsj.com/tech/ai/when-googles-ai-told-a-teen-to-cut-off-her-parents-284f8a6d Comments URL: https://news.ycombinator.com/item?id=50916373 Points: 3 # Comments: 0",
+      "pubDate": "2026-12-16T08:05:07.000Z",
       "source": "Hacker News (AI)",
       "category": "社区/独立博客"
     },
     {
-      "title": "Show HN: Learn how to run local AI from scratch",
-      "link": "https://topiki.ai/",
-      "description": "Article URL: https://topiki.ai/ Comments URL: https://news.ycombinator.com/item?id=50906712 Points: 2 # Comments: 0",
-      "pubDate": "2026-12-15T16:14:49.000Z",
+      "title": "Unfinished functionality in AI-generated websites",
+      "link": "https://github.com/ramz1ss/GhostButton",
+      "description": "Article URL: https://github.com/ramz1ss/GhostButton Comments URL: https://news.ycombinator.com/item?id=50916251 Points: 1 # Comments: 0",
+      "pubDate": "2026-12-16T07:49:52.000Z",
       "source": "Hacker News (AI)",
       "category": "社区/独立博客"
     },
     {
-      "title": "Show HN: Callback – Audio-level chaos testing for voice AI agents",
-      "link": "https://github.com/imshivamb/callback",
-      "description": "Article URL: https://github.com/imshivamb/callback Comments URL: https://news.ycombinator.com/item?id=50906706 Points: 1 # Comments: 0",
-      "pubDate": "2026-12-15T16:14:25.000Z",
+      "title": "Vigilo: Cert-EU's open-source AI penetration testing too",
+      "link": "https://github.com/certeu/vigilo",
+      "description": "Article URL: https://github.com/certeu/vigilo Comments URL: https://news.ycombinator.com/item?id=50916115 Points: 1 # Comments: 0",
+      "pubDate": "2026-12-16T07:32:09.000Z",
       "source": "Hacker News (AI)",
       "category": "社区/独立博客"
     },
     {
-      "title": "Defending Quickchat AI Against Swarms of AI Agents",
-      "link": "https://quickchat.ai/post/inside-the-attack-on-quickchat-ai",
-      "description": "Article URL: https://quickchat.ai/post/inside-the-attack-on-quickchat-ai Comments URL: https://news.ycombinator.com/item?id=50906587 Points: 3 # Comments: 1",
-      "pubDate": "2026-12-15T16:04:36.000Z",
+      "title": "FreeBSD recieves $450k to boost AI-assisted Vulnerability Discovery",
+      "link": "https://freebsdfoundation.org/blog/450000-investment-boosts-freebsd-ai-assisted-vulnerability-discovery-project/",
+      "description": "Article URL: https://freebsdfoundation.org/blog/450000-investment-boosts-freebsd-ai-assisted-vulnerability-discovery-project/ Comments URL: https://news.ycombinator.com/item?id=50915930 Points: 7 # Comments: 0",
+      "pubDate": "2026-12-16T07:04:15.000Z",
       "source": "Hacker News (AI)",
       "category": "社区/独立博客"
     },
     {
-      "title": "AI Agents Are Handling People's Money–What If They Make Mistakes?",
-      "link": "https://spectrum.ieee.org/agentic-ai-in-banking-finance",
-      "description": "Article URL: https://spectrum.ieee.org/agentic-ai-in-banking-finance Comments URL: https://news.ycombinator.com/item?id=50906506 Points: 1 # Comments: 0",
-      "pubDate": "2026-12-15T15:58:30.000Z",
+      "title": "The Top 100 AI Papers in 2026 - alphaXiv",
+      "link": "https://www.alphaxiv.org/abs/2612.the-top-100-ai-papers-in-2026",
+      "description": "Article URL: https://www.alphaxiv.org/abs/2612.the-top-100-ai-papers-in-2026 Comments URL: https://news.ycombinator.com/item?id=50915853 Points: 2 # Comments: 0",
+      "pubDate": "2026-12-16T06:50:50.000Z",
       "source": "Hacker News (AI)",
       "category": "社区/独立博客"
     },
     {
-      "title": "12.5% of guest op-eds at major publications are at least partly AI-written",
-      "link": "https://fortune.com/2026/12/13/ai-op-eds-wall-street-journal-financial-times-gptzero/",
-      "description": "Article URL: https://fortune.com/2026/12/13/ai-op-eds-wall-street-journal-financial-times-gptzero/ Comments URL: https://news.ycombinator.com/item?id=50906495 Points: 1 # Comments: 0",
-      "pubDate": "2026-12-15T15:57:54.000Z",
+      "title": "AI agents are running into a busywork problem",
+      "link": "https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem/",
+      "description": "Article URL: https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem/ Comments URL: https://news.ycombinator.com/item?id=50915812 Points: 2 # Comments: 0",
+      "pubDate": "2026-12-16T06:45:29.000Z",
       "source": "Hacker News (AI)",
       "category": "社区/独立博客"
     },
     {
-      "title": "Why Your AI Projects and Continuous Workflows Stall One Notch Before Perfection",
-      "link": "https://darka.app/blog/why-ai-projects-stall",
-      "description": "Article URL: https://darka.app/blog/why-ai-projects-stall Comments URL: https://news.ycombinator.com/item?id=50906485 Points: 1 # Comments: 0",
-      "pubDate": "2026-12-15T15:57:05.000Z",
+      "title": "I asked AI to design a logo for my cafe",
+      "link": "https://kumailht.com/i-asked-ai-to-design-a-logo-for-my-cafe/",
+      "description": "Article URL: https://kumailht.com/i-asked-ai-to-design-a-logo-for-my-cafe/ Comments URL: https://news.ycombinator.com/item?id=50915678 Points: 1 # Comments: 1",
+      "pubDate": "2026-12-16T06:22:35.000Z",
       "source": "Hacker News (AI)",
       "category": "社区/独立博客"
     },
     {
-      "title": "Show HN: Dez – AI multimedia studio in a plain text editor",
-      "link": "https://github.com/taoeffect/dez",
-      "description": "Hi HN! Thought I'd share an open source project I've been working on with you! Dez lets you avoid vendor lock-in, it has support for over 3000+ models across various routers and providers. It's a fully sandboxed AI…",
-      "pubDate": "2026-12-15T15:56:53.000Z",
+      "title": "Oracle to refund $13.3B to customers after US tightens AI chip export rules",
+      "link": "https://www.ft.com/content/00e1b0e3-8b59-4d4b-8d4c-5c09c3a7ee01",
+      "description": "Article URL: https://www.ft.com/content/00e1b0e3-8b59-4d4b-8d4c-5c09c3a7ee01 Comments URL: https://news.ycombinator.com/item?id=50915677 Points: 7 # Comments: 0",
+      "pubDate": "2026-12-16T06:22:35.000Z",
       "source": "Hacker News (AI)",
       "category": "社区/独立博客"
     },
     {
-      "title": "Show HN: Authentic – Ambient, local, open AI text detection in the browser",
-      "link": "https://github.com/mrgeorge/authentic",
-      "description": "I often wish I could find the human thoughts amid a stream of AI text in documents from colleagues, PR descriptions, or posts in my Linkedin feed. There are many AI text detectors that require an account, pass your text…",
-      "pubDate": "2026-12-15T15:52:50.000Z",
+      "title": "Automated Auditing: Expanding Independent Oversight of Frontier AI Companies",
+      "link": "https://www.alphaxiv.org/abs/2612.23541",
+      "description": "Article URL: https://www.alphaxiv.org/abs/2612.23541 Comments URL: https://news.ycombinator.com/item?id=50915624 Points: 1 # Comments: 0",
+      "pubDate": "2026-12-16T06:13:14.000Z",
       "source": "Hacker News (AI)",
       "category": "社区/独立博客"
     },
     {
-      "title": "Court Documents: Meta's Scheme to Scan and Destroy Books to Train AI",
-      "link": "https://www.commondreams.org/news/meta-scan-destroy-books",
-      "description": "Article URL: https://www.commondreams.org/news/meta-scan-destroy-books Comments URL: https://news.ycombinator.com/item?id=50906364 Points: 2 # Comments: 0",
-      "pubDate": "2026-12-15T15:47:14.000Z",
+      "title": "Could You Patent the Sun? Why AI Must Remain an Open Science, Especially Now",
+      "link": "https://twitter.com/drfeifei/status/2132898744165392806",
+      "description": "Article URL: https://twitter.com/drfeifei/status/2132898744165392806 Comments URL: https://news.ycombinator.com/item?id=50915606 Points: 4 # Comments: 0",
+      "pubDate": "2026-12-16T06:10:41.000Z",
       "source": "Hacker News (AI)",
       "category": "社区/独立博客"
     },
     {
-      "title": "AI cyberattacks will be good for software engineers",
-      "link": "https://www.seangoedecke.com/ai-cyberattacks-will-be-good-for-software-engineers/",
-      "description": "Article URL: https://www.seangoedecke.com/ai-cyberattacks-will-be-good-for-software-engineers/ Comments URL: https://news.ycombinator.com/item?id=50906340 Points: 1 # Comments: 0",
-      "pubDate": "2026-12-15T15:45:34.000Z",
+      "title": "I am UltronAI new AI",
+      "link": "https://ultronaifla.netlify.app",
+      "description": "Article URL: https://ultronaifla.netlify.app Comments URL: https://news.ycombinator.com/item?id=50915591 Points: 1 # Comments: 0",
+      "pubDate": "2026-12-16T06:08:44.000Z",
       "source": "Hacker News (AI)",
       "category": "社区/独立博客"
     },
     {
-      "title": "Doing More with Less: Array Languages, Timeseries Databases and an AI Future [video]",
-      "link": "https://www.youtube.com/watch?v=D4miKocvTmo",
-      "description": "Article URL: https://www.youtube.com/watch?v=D4miKocvTmo Comments URL: https://news.ycombinator.com/item?id=50906278 Points: 1 # Comments: 0",
-      "pubDate": "2026-12-15T15:41:27.000Z",
+      "title": "Keel AI Safety Architecture for Agentic Systems",
+      "link": "https://keel-safety.ai",
+      "description": "Article URL: https://keel-safety.ai Comments URL: https://news.ycombinator.com/item?id=50915328 Points: 1 # Comments: 0",
+      "pubDate": "2026-12-16T05:31:47.000Z",
       "source": "Hacker News (AI)",
       "category": "社区/独立博客"
     },
     {
-      "title": "Show HN: Fractal computing – AI cost went from $40.15/day to $2.39/day",
-      "link": "https://os.creativedevelopment.systems/app.html",
-      "description": "Article URL: https://os.creativedevelopment.systems/app.html Comments URL: https://news.ycombinator.com/item?id=50906261 Points: 1 # Comments: 0",
-      "pubDate": "2026-12-15T15:40:06.000Z",
+      "title": "RepoCard: AI-designed social previews for GitHub repos",
+      "link": "https://repocard.xyz/",
+      "description": "Article URL: https://repocard.xyz/ Comments URL: https://news.ycombinator.com/item?id=50915304 Points: 1 # Comments: 0",
+      "pubDate": "2026-12-16T05:26:58.000Z",
       "source": "Hacker News (AI)",
       "category": "社区/独立博客"
     },
     {
-      "title": "Sleuths ran AI on a million papers. Now a Nobel laureate's work is in question",
-      "link": "https://www.statnews.com/2026/12/14/science-sleuths-using-ai-flag-nobel-winner-david-baker-paper/",
-      "description": "Article URL: https://www.statnews.com/2026/12/14/science-sleuths-using-ai-flag-nobel-winner-david-baker-paper/ Comments URL: https://news.ycombinator.com/item?id=50906193 Points: 2 # Comments: 0",
-      "pubDate": "2026-12-15T15:34:46.000Z",
+      "title": "The Superpowers plugin is probably making your AI coding agent worse",
+      "link": "https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/",
+      "description": "Article URL: https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/ Comments URL: https://news.ycombinator.com/item?id=50915073 Points: 5 # Comments: 0",
+      "pubDate": "2026-12-16T04:54:24.000Z",
       "source": "Hacker News (AI)",
       "category": "社区/独立博客"
     },
     {
-      "title": "Backblaze says AI hard disk shortage limits its choice of drives",
-      "link": "https://www.theregister.com/storage/2026/12/15/backblaze-says-ai-hard-disk-shortage-limits-its-choice-of-drives/5316684",
-      "description": "Article URL: https://www.theregister.com/storage/2026/12/15/backblaze-says-ai-hard-disk-shortage-limits-its-choice-of-drives/5316684 Comments URL: https://news.ycombinator.com/item?id=50906178 Points: 3 # Comments: 0",
-      "pubDate": "2026-12-15T15:33:27.000Z",
+      "title": "Isolating, observing and controlling AI agents",
+      "link": "https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7",
+      "description": "Article URL: https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7 Comments URL: https://news.ycombinator.com/item?id=50914916 Points: 1 # Comments: 0",
+      "pubDate": "2026-12-16T04:34:51.000Z",
       "source": "Hacker News (AI)",
+      "category": "社区/独立博客"
+    },
+    {
+      "title": "datasette 1.0a49",
+      "link": "https://simonwillison.net/2026/Dec/16/datasette/",
+      "description": "Release: datasette 1.0a49 I covered the biggest feature in this release in this advent video a couple of days ago: column extraction, allowing you to select one or more columns in a table and extract them out to another…",
+      "pubDate": "2026-12-16T05:30:37.000Z",
+      "source": "Simon Willison's Weblog",
+      "category": "社区/独立博客"
+    },
+    {
+      "title": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)",
+      "link": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
+      "description": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15) Fly.io released Sprites 2.0 today - the upgraded version of their Sprites sandboxing product, which I first wrote about…",
+      "pubDate": "2026-12-15T23:54:07.000Z",
+      "source": "Simon Willison's Weblog",
+      "category": "社区/独立博客"
+    },
+    {
+      "title": "datasette-agent-sandbox-sprites 0.1a0",
+      "link": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/",
+      "description": "Release: datasette-agent-sandbox-sprites 0.1a0 A new plugin for Datasette Agent that lets your agent sessions execute code in a sandbox powered by Fly's new Sprites 2.0 . See today's video demo for details. Tags:…",
+      "pubDate": "2026-12-15T22:58:14.000Z",
+      "source": "Simon Willison's Weblog",
+      "category": "社区/独立博客"
+    },
+    {
+      "title": "datasette-agent-sandbox 0.1a0",
+      "link": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox/",
+      "description": "Release: datasette-agent-sandbox 0.1a0 An underlying abstraction that currently powers just datasette-agent-sandbox-sprites . Tags: datasette-agent , sandboxing , datasette",
+      "pubDate": "2026-12-15T22:50:58.000Z",
+      "source": "Simon Willison's Weblog",
+      "category": "社区/独立博客"
+    },
+    {
+      "title": "datasette-secrets 0.3a1",
+      "link": "https://simonwillison.net/2026/Dec/15/datasette-secrets/",
+      "description": "Release: datasette-secrets 0.3a1 This plugin allows you to manage secrets (API keys and suchlike) directly in the Datasette instance, storing them as encrypted values in your internal.db database. The new release fixes…",
+      "pubDate": "2026-12-15T22:27:05.000Z",
+      "source": "Simon Willison's Weblog",
+      "category": "社区/独立博客"
+    },
+    {
+      "title": "Ask HN: How do I stop getting dumber",
+      "link": "https://simonwillison.net/2026/Dec/15/hn-50906511/",
+      "description": "My comment on Ask HN: How do I stop getting dumber — Hacker News. Stay curious. One of the most impactful pieces of programming advice I ever picked up was from Brad Fitzpatrick, who built LiveJournal (and memcached and…",
+      "pubDate": "2026-12-15T15:58:40.000Z",
+      "source": "Simon Willison's Weblog",
       "category": "社区/独立博客"
     },
     {
@@ -1354,51 +1402,19 @@
       "category": "社区/独立博客"
     },
     {
-      "title": "PSF Fundraiser campaign for 2026",
-      "link": "https://simonwillison.net/2026/Dec/10/donate/",
-      "description": "PSF Fundraiser campaign for 2026 Our Python Software Foundation annual fundraiser page now has a tool for making your own snake! Here's mine - I decided to recreate myself as a karaoke snake: Great work by Cristián…",
-      "pubDate": "2026-12-10T01:39:20.000Z",
-      "source": "Simon Willison's Weblog",
+      "title": "[AINews] GPT-6.3 Unshreds Paper and Shreds Minds",
+      "link": "https://latent.space/p/ainews-template-substack-style-bd107cc9b44bc123/",
+      "description": "December 15, 2026 — Four documents in 20 minutes. What happens if you leave a few pieces out?",
+      "pubDate": "2026-12-16T05:10:37.000Z",
+      "source": "Latent Space",
       "category": "社区/独立博客"
     },
     {
-      "title": "Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9)",
-      "link": "https://simonwillison.net/2026/Dec/9/running-local-llms/",
-      "description": "Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9) datasette-llama-server is a brand new plugin for Datasette that uses a llama-server subprocess (from llama.cpp ) to…",
-      "pubDate": "2026-12-09T23:56:27.000Z",
-      "source": "Simon Willison's Weblog",
-      "category": "社区/独立博客"
-    },
-    {
-      "title": "datasette-llama-server-mac 1.1.1a0",
-      "link": "https://simonwillison.net/2026/Dec/9/datasette-llama-server-mac/",
-      "description": "Release: datasette-llama-server-mac 1.1.1a0 A cheeky little plugin that bundles the latest complied macOS binary of llama-server from llama.cpp - I built this so I could include this uvx one-liner in my demo video and…",
-      "pubDate": "2026-12-09T22:58:54.000Z",
-      "source": "Simon Willison's Weblog",
-      "category": "社区/独立博客"
-    },
-    {
-      "title": "datasette-llama-server 0.1a0",
-      "link": "https://simonwillison.net/2026/Dec/9/datasette-llama-server/",
-      "description": "Release: datasette-llama-server 0.1a0 The llama-server binary from the llama.cpp project is a gem - it can serve any GGUF model from Hugging Face with an OpenAI-compatible API (both chat completion and responses…",
-      "pubDate": "2026-12-09T22:49:53.000Z",
-      "source": "Simon Willison's Weblog",
-      "category": "社区/独立博客"
-    },
-    {
-      "title": "datasette 1.0a48",
-      "link": "https://simonwillison.net/2026/Dec/9/datasette/",
-      "description": "Release: datasette 1.0a48 Another substantial feature release for the Datasette alpha series: A new table filter form, which now includes autocomplete search against foreign keys and common values. There's a video demo…",
-      "pubDate": "2026-12-09T05:52:48.000Z",
-      "source": "Simon Willison's Weblog",
-      "category": "社区/独立博客"
-    },
-    {
-      "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
-      "link": "https://simonwillison.net/2026/Dec/9/dbshare-town/",
-      "description": "dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky's AT Protocol distributed social network. AT Protocol is mostly used for social media posts, images, and videos, but the…",
-      "pubDate": "2026-12-09T04:01:29.000Z",
-      "source": "Simon Willison's Weblog",
+      "title": "How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest",
+      "link": "https://latent.space/p/harbor/",
+      "description": "How did the team behind Terminal-Bench end up building the standard for AI agent evals? When we went to a Harbor meetup in February, it was standing room only. At NeurIPS, Xiangning Lin, a Har...",
+      "pubDate": "2026-12-15T21:51:03.000Z",
+      "source": "Latent Space",
       "category": "社区/独立博客"
     },
     {
@@ -1542,22 +1558,6 @@
       "link": "https://latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi/",
       "description": "When Matt Palmer (@mattyp) joined Cursor, he set himself a small onboarding challenge. How much could he learn without Slacking his new manager, Lee Robinson? He gave an early Grok Bot access to the team’s knowledge…",
       "pubDate": "2026-12-04T04:16:07.000Z",
-      "source": "Latent Space",
-      "category": "社区/独立博客"
-    },
-    {
-      "title": "[AINews] NSA, Frontier Labs, and Hyperscalers Raise Highest Alert to Move to Post-Quantum Cryptography Now",
-      "link": "https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n/",
-      "description": "December 2, 2026 — Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle on transition to post-quantum cryptography based on Private AI disclosures prompt an urgent encryption advisory.",
-      "pubDate": "2026-12-03T06:03:43.000Z",
-      "source": "Latent Space",
-      "category": "社区/独立博客"
-    },
-    {
-      "title": "🔬 Why LLMs May Get the Scientific Method Before They Get Biology — Sri Kosuri, Octant",
-      "link": "https://latent.space/p/why_llms_may_get_the_scientific_method_before_they_get_biology_sri_kosuri_octant/",
-      "description": "Could AI get good at choosing the next experiment before it understands what happens inside a cell? Octant co-founder and CEO Sri Kosuri joins Brandon Anderson and RJ Honicky to explain why he thinks the answer might be…",
-      "pubDate": "2026-12-03T02:15:24.000Z",
       "source": "Latent Space",
       "category": "社区/独立博客"
     },
