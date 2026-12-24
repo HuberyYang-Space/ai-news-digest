@@ -1,0 +1,36 @@
+{
+  "name": "AI 周报",
+  "short_name": "AI 周报",
+  "id": "/ai-news-digest/",
+  "start_url": "/ai-news-digest/",
+  "scope": "/ai-news-digest/",
+  "display": "standalone",
+  "theme_color": "#9896F9",
+  "background_color": "#9896F9",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
