@@ -22,6 +22,8 @@ concurrency:
 
 jobs:
   build:
+    # 隔离验收期间仍允许出刊任务调用旧部署。
+    if: ${{ github.event_name != 'push' || vars.AI_WEEKLY_SKIP_LEGACY_PUSH_DEPLOY != 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

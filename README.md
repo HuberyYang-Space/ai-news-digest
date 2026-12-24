@@ -139,6 +139,8 @@ pnpm typecheck             # vue-tsc 类型检查
 
 ## 定时任务的执行机制
 
+服务器离线出刊的隔离联调与切换步骤见 [服务器离线出刊运行手册](.docs/offline-publishing.md)。
+
 三条流水线各司其职，都由 GitHub Actions 调度，无需自建服务器：
 
 | workflow | 触发 | 动作 | 权限 |

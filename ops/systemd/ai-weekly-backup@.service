@@ -1,0 +1,19 @@
+[Unit]
+Description=AI weekly local backup (%i)
+
+[Service]
+Type=oneshot
+User=ai-weekly
+Group=ai-weekly
+WorkingDirectory=/srv/ai-weekly/code/%i
+Environment=AI_WEEKLY_ENV=%i
+Environment=PATH=/srv/ai-weekly/runtime/node/bin:/usr/sbin:/usr/bin
+EnvironmentFile=/etc/ai-weekly/%i.env
+ExecStart=/usr/bin/flock -w 60 ${AI_WEEKLY_LOCK} /bin/sh scripts/backup-data.sh backup
+TimeoutStartSec=12min
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+IPAddressDeny=any
+MemoryAccounting=true
+UMask=0027
