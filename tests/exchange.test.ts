@@ -80,6 +80,7 @@ test('server accepts whole packets, persists receipts and rejects cross-role del
     dataRoot: join(root, 'data'),
     exchangeRoot: join(root, 'exchange'),
     stateRoot: join(root, 'state'),
+    pointer: join(root, 'web/ai-news-digest'),
   }
   const inbox = join(layout.exchangeRoot, 'collect', 'inbox')
   const receiptDir = join(layout.exchangeRoot, 'collect', 'receipts')
@@ -320,19 +321,32 @@ test('production declines expired snapshots after receipt expiry but accepts mis
     exchangeRoot: join(root, 'exchange'),
     stateRoot: join(root, 'state'),
     environment: 'production' as const,
+    pointer: join(root, 'live', 'ai-news-digest'),
   }
   const inbox = join(layout.exchangeRoot, 'collect', 'inbox')
   const receipts = join(layout.exchangeRoot, 'collect', 'receipts')
   await mkdir(receipts, { recursive: true })
   const date = '2026-12-14'
+  await mkdir(layout.pointer, { recursive: true })
+  await mkdir(join(layout.dataRoot, 'issues'), { recursive: true })
+  await writeFile(join(receipts, 'status.json'), JSON.stringify({ end: '2026-12-01T00:00:00.000Z' }))
   const submit = async (id: string, end: string) => {
-    await writeFile(join(receipts, 'status.json'), JSON.stringify({ end }))
+    const bytes = jsonBytes({ number: 21, endDate: end })
+    const { checksum } = await import('../src/data/exchange')
+    await writeFile(join(layout.dataRoot, 'issues/021.json'), bytes)
+    await writeFile(join(root, 'live/release.json'), JSON.stringify({ issueNumber: 21, files: [{ file: '021.json', sha256: checksum(bytes) }] }))
     await writePacket(inbox, createPacket('snapshot', id, jsonBytes(snapshot), date))
     await receiveExchange(layout, () => new Date('2027-01-12T00:00:00Z'))
     return JSON.parse(await readFile(join(receipts, `${id}.json`), 'utf8')).status
   }
   assert.equal(await submit('expired', '2026-12-16T15:59:59.999Z'), 'rejected')
   await assert.rejects(readFile(join(layout.dataRoot, 'snapshots', `${date}.json`)), { code: 'ENOENT' })
+  await rm(join(receipts, 'status.json'))
   assert.equal(await submit('buffer', '2026-12-15T15:59:59.999Z'), 'accepted')
   assert.equal(await submit('retry', '2026-12-13T15:59:59.999Z'), 'duplicate')
+  await rm(join(root, 'live/release.json'))
+  const ready = await writePacket(inbox, createPacket('snapshot', 'unknown', jsonBytes(snapshot), date))
+  await assert.rejects(receiveExchange(layout, () => new Date('2027-01-12T00:00:00Z')))
+  assert.ok(await readFile(join(root, 'state/intake/collect/unknown.ready/manifest.json')))
+  assert.ok(ready.endsWith('unknown.ready'))
 })

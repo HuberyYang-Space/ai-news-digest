@@ -129,6 +129,9 @@ test('failed builds keep the old version and a retry after archive commit reuses
   layout.codeVersion = 'manual-rollback'
   await publishOffline(layout, issue, build)
   assert.equal(JSON.parse(await readFile(marker, 'utf8')).previous, basename(dirname(initial)))
+  await rm(pointer)
+  await publishOffline(layout, issue, build)
+  await assert.rejects(readFile(marker), { code: 'ENOENT' })
 })
 
 test('late Monday runs still claim batches until the 23:53 Shanghai cutoff', async () => {

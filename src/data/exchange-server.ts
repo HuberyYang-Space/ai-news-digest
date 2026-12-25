@@ -1,8 +1,8 @@
 import type { Packet } from './exchange'
 import type { Grant, PendingIssue } from './offline-issue'
 import { randomUUID } from 'node:crypto'
-import { mkdir, readdir, readFile, rename, rm } from 'node:fs/promises'
-import { join } from 'node:path'
+import { mkdir, readdir, readFile, realpath, rename, rm } from 'node:fs/promises'
+import { dirname, join } from 'node:path'
 import { cstDateStamp } from './content-store'
 import { acceptSnapshot, checksum, isoDate, packetData, packetId, readPacket } from './exchange'
 import { hasCode, jsonBytes, writeAtomic } from './file-io'
@@ -16,6 +16,7 @@ export interface ExchangeLayout {
   exchangeRoot: string
   stateRoot: string
   environment?: 'stage' | 'production'
+  pointer: string
 }
 
 export interface Receipt {
@@ -54,6 +55,25 @@ async function readyNames(root: string): Promise<string[]> {
   }
 }
 
+async function publishedEnd(layout: ExchangeLayout): Promise<number> {
+  try {
+    const release = dirname(await realpath(layout.pointer))
+    const manifest = JSON.parse(await readFile(join(release, 'release.json'), 'utf8'))
+    if (!Number.isSafeInteger(manifest.issueNumber))
+      throw new Error('Invalid issue number')
+    const file = `${String(manifest.issueNumber).padStart(3, '0')}.json`
+    const bytes = await readFile(join(layout.dataRoot, 'issues', file))
+    const issue = JSON.parse(bytes.toString('utf8'))
+    const entry = manifest.files.find((item: { file: string }) => item.file === file)
+    if (issue.number === manifest.issueNumber && entry?.sha256 === checksum(bytes))
+      return Date.parse(isoDate(issue.endDate))
+  }
+  catch {
+    // 无法核实实际公开窗口时，保留已认领包，避免将暂时故障永久标为拒收。
+  }
+  throw Object.assign(new Error('Publication boundary unavailable'), { code: 'EAGAIN' })
+}
+
 async function acceptPacket(layout: ExchangeLayout, role: Role, packet: Packet, now: Date): Promise<Pick<Receipt, 'status' | 'grant' | 'requestId'>> {
   const { kind, transferId } = packet.manifest
   if (role === 'collect' && kind === 'snapshot') {
@@ -64,8 +84,7 @@ async function acceptPacket(layout: ExchangeLayout, role: Role, packet: Packet, 
     const date = packet.manifest.captureDate
     const day = 86400000
     if (layout.environment === 'production' && date && date < cstDateStamp(new Date(now.getTime() - 13 * day))) {
-      const status = await readOptionalJson<{ end: string }>(join(layout.exchangeRoot, 'collect/receipts/status.json'))
-      const end = Date.parse(isoDate(status?.end))
+      const end = await publishedEnd(layout)
       if (date < cstDateStamp(new Date(end - day)))
         throw new Error('Snapshot outside retention window')
     }

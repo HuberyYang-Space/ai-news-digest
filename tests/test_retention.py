@@ -132,6 +132,10 @@ class RetentionTest(unittest.TestCase):
         retention.run(self.root, self.manifest(), future, apply=True)
         self.assertFalse(partial.exists() or bad.exists())
         self.assertTrue(other.is_dir())
+        held, = (self.root / "state").glob("partial-*")
+        self.assertTrue((held / "manifest.json").exists())
+        retention.run(self.root, self.manifest(), future + timedelta(days=1), apply=True)
+        self.assertFalse(held.exists())
 
     def test_replaced_file_and_retry(self):
         from unittest.mock import patch
@@ -179,3 +183,34 @@ class RetentionTest(unittest.TestCase):
             archive.backup(False)
             run.assert_called_once()
         self.assertTrue(self.old.exists())
+
+    def test_only_backup_pending(self):
+        manifest = self.manifest()
+        manifest["files"].append(dict(name="state/pending.json", sha256="0" * 64))
+        self.assertEqual(retention.plan(self.root, manifest, NOW), [])
+
+    def test_hardlinks(self):
+        import os
+        os.link(self.old, self.root / "old-copy")
+        self.assertNotIn(self.old, self.candidates())
+
+    def test_reversed_windows(self):
+        other = save(self.issue.with_name("002.json"), dict(number=2, startDate="2026-12-01T00:00:00Z",
+                                                            endDate="2026-12-09T00:00:00Z"))
+        digest = save(self.current / "release.json", dict(issueNumber=2, codeVersion="a"*40,
+                      files=[dict(file="001.json", sha256=self.sha), dict(file="002.json", sha256=other)]))
+        self.current = self.current.rename(self.current.with_name("2-" + digest[:20]))
+        self.pointer.unlink()
+        self.pointer.symlink_to(self.current / "ai-news-digest")
+        manifest = dict(self.manifest(), release=2)
+        self.assertEqual(retention.plan(self.root, manifest, NOW), [])
+
+    def test_unknown_nested_content_and_replacement(self):
+        previous = self.release("b")
+        oldest = self.release("c")
+        save(self.root / "state/previous-release.json", dict(current=self.current.name, previous=previous.name))
+        item = next(c for c in retention.plan(self.root, self.manifest(), NOW) if c.path == oldest)
+        save(oldest / "ai-news-digest/notes.txt", "unrelated")
+        self.assertNotIn(oldest, self.candidates())
+        self.assertFalse(retention.discard(self.root, item, {}, NOW))
+        self.assertTrue(oldest.exists())

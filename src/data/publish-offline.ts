@@ -140,14 +140,16 @@ export async function publishOffline(
   // 文件已入档但指针未切换时，重跑使用相同成品和版本。
   await writeOnce(join(dataIssues, filename), issueBytes, 'A different issue is already archived with this number')
   // 记录真实切换关系。同版本重试不覆盖上版，切换中断时清理端按目标不匹配跳过。
+  const record = join(layout.stateRoot, 'previous-release.json')
   try {
     const previous = await readlink(layout.pointer)
     if (previous !== site) {
       const pair = { previous: basename(dirname(previous)), current: basename(release) }
-      await writeAtomic(join(layout.stateRoot, 'previous-release.json'), jsonBytes(pair))
+      await writeAtomic(record, jsonBytes(pair))
     }
   }
   catch (error) {
+    await rm(record, { force: true }).catch(() => console.warn('[publish] cannot invalidate previous release record'))
     if (!hasCode(error, 'ENOENT'))
       console.warn('[publish] previous release unavailable, check retention before pruning')
   }
