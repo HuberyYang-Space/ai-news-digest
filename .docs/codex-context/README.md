@@ -6,12 +6,11 @@
 
 ```sh
 git status --short --branch
-git log -1 --oneline -- content/issues
 git rev-list --left-right --count HEAD...origin/main
-git ls-tree --name-only origin/main:content/issues
+git ls-files -- content/
 ```
 
-开发时使用当前工作区的数据。需要核对已发布的刊期时，先区分本地分支和 `origin/main` 的期号。远程跟踪分支是本机最近一次同步的记录，线上状态按任务需要通过 GitHub 核实。
+最后一条应无输出。核对实际刊期时查[正式首页](https://ai.huberyyang.site/ai-news-digest/)和[往期目录](https://ai.huberyyang.site/ai-news-digest/issues/)，再按[运行手册](../offline-publishing.md)核对当前发布指针和服务器回执。仓库的最新提交与正在服务的代码版本须分别检查。
 
 ## 按任务查资料
 

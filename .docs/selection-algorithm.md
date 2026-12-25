@@ -59,13 +59,13 @@ A≈B、B≈C，于是 A 和 C 被放进同一簇，尽管 A 和 C 毫不相干�
 
 ## 要改这些参数，走这个流程
 
-本仓库没有测试框架，`pnpm rebuild-issue` 就是选取逻辑事实上的回归手段：
+先将 AI_WEEKLY_DATA_DIR 指向独立归档副本。用 `pnpm rebuild-issue` 回放历史期号。
 
 ```bash
 pnpm rebuild-issue 1 --skip-translation   # 用第 1 期的原始窗口重算，不消耗 DeepL 额度
 ```
 
-改任何参数之前先跑一遍留底，改完再跑一遍，逐期 diff `content/issues/00N.json`，
+改任何参数之前先跑一遍留底，改完再跑一遍，逐期比对副本里的期号 JSON，
 确认变化是想要的。`--skip-translation` 不能省——调参往往要跑很多轮，每轮都翻译会很快
 把月额度烧光。
 

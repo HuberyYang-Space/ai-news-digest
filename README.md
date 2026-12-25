@@ -1,12 +1,12 @@
 # AI Weekly
 
-[![Deploy](https://github.com/HuberyYang-Space/ai-news-digest/actions/workflows/deploy.yml/badge.svg)](https://github.com/HuberyYang-Space/ai-news-digest/actions/workflows/deploy.yml)
-[![Collect Snapshot](https://github.com/HuberyYang-Space/ai-news-digest/actions/workflows/collect.yml/badge.svg)](https://github.com/HuberyYang-Space/ai-news-digest/actions/workflows/collect.yml)
+[![Collect](https://github.com/HuberyYang-Space/ai-news-digest/actions/workflows/collect-to-server.yml/badge.svg)](https://github.com/HuberyYang-Space/ai-news-digest/actions/workflows/collect-to-server.yml)
+[![Translate](https://github.com/HuberyYang-Space/ai-news-digest/actions/workflows/translate-for-server.yml/badge.svg)](https://github.com/HuberyYang-Space/ai-news-digest/actions/workflows/translate-for-server.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
-自动出刊的 AI 周刊，形式参照 [JavaScript Weekly](https://javascriptweekly.com/)：每周一发布一期，往期永久可查。用 Vue 3 + vite-ssg 生成静态站，由 GitHub Actions 每日采集、每周出刊、自动部署。
+[阅读 AI 周刊](https://ai.huberyyang.site/ai-news-digest/) · [往期目录](https://ai.huberyyang.site/ai-news-digest/issues/)
 
-**在线预览**：https://huberyyang-space.github.io/ai-news-digest/
+每周一发布一期。GitHub Actions 采集 RSS 并翻译入选条目，服务器保存全部快照和期号，离线生成静态页面。源码推送不会发布站点。
 
 ## 功能特性
 
@@ -20,15 +20,18 @@
 
 ## 快速开始
 
+使用 Node 22 和 pnpm 11.22.0。新检出的仓库不含新闻归档。开发模式提供示例，空数据构建仅生成首页和往期目录。真实数据验证时，把 AI_WEEKLY_DATA_DIR 指向含 snapshots 和 issues 的绝对路径，使用独立副本。默认本地 content/ 被 Git 忽略。下列采集、出刊与重算命令只作用于指定的本地数据目录，不会发布线上站点。
+
 ```bash
 pnpm install               # 安装依赖
 pnpm dev                   # 热更新本地开发（改样式/结构用，见下方说明）
 pnpm collect               # 抓取全部 RSS 源，写入当天快照
-pnpm publish-issue         # 接着上一期，出到本周一为止的新一期
-pnpm build                 # 读取 content/ 生成 dist/ 静态站（不联网）
+pnpm publish-issue --skip-translation  # 在副本中组装本地期号
+pnpm build                 # 离线读取本地期号生成 dist/
 pnpm preview               # 本地预览构建产物
 pnpm lint                  # ESLint 检查
 pnpm typecheck             # vue-tsc 类型检查
+node --import tsx --test tests/*.test.ts
 ```
 
 `pnpm publish-issue` 的常用参数：
@@ -43,27 +46,11 @@ pnpm typecheck             # vue-tsc 类型检查
 
 > 脚本名是 `publish-issue` 而不是 `publish`——`pnpm publish` 是 pnpm 自带的发包命令，会覆盖同名脚本。
 
-**`pnpm dev` 用的是示例数据**：内容只在构建期从 `content/` 读取（依赖 `node:fs`），`pnpm dev` 是纯客户端渲染的开发服务器，读不到。所以 [`main.ts`](src/main.ts) 在开发模式下会退回 [`src/data/sample-issue.ts`](src/data/sample-issue.ts) 里的固定示例数据，让本地改样式/结构时不用等构建。这个兜底分支和示例数据在生产构建里会被摇树删掉。要看真实内容，用 `pnpm build` + `pnpm preview`。
-
-本地测试翻译：在项目根目录新建 `.env`（已加入 `.gitignore`），写入 `DEEPL_API_KEY=你的密钥`。
+开发时 [main.ts](src/main.ts) 读取[示例数据](src/data/sample-issue.ts)。运行 `pnpm build` 和 `pnpm preview` 可核对实际静态产物。重算会覆盖副本中相应期号，`--dry-run` 仍可能访问 DeepL，离线验证加 `--skip-translation`。本地密钥仅放在被 Git 忽略的 .env。
 
 ## 工作原理
 
-站点本身没有记忆——每次构建都是从头生成。而 RSS 是滑动窗口，高频源的 feed 里只留得住最近几小时的条目，**周一再一次性抓「过去 7 天」是抓不全的**。所以采用「每日累积原料、每周汇编成刊」的结构，用 Git 仓库当数据库：
-
-```
-每日 07:00  collect.yml   抓 14 源 × 最多 20 条（英文原文，不翻译）
-                          → content/snapshots/2026-08-03.json → commit
-
-每周一 08:00 publish.yml   读上周的 7 份快照
-                          → 按链接去重 → 按发布时间过滤到本期窗口
-                          → 跨源聚类 → 每类 Top 12 排序 → DeepL 翻译入选条目
-                          → content/issues/003.json → commit → 构建 + 部署
-
-代码 push    deploy.yml    只读本地 JSON 渲染全部期号，零网络请求
-```
-
-快照永久保留，因此任何时候都能用 `pnpm rebuild-issue` 拿历史原料重算某一期，验证算法调整的效果。
+RSS 只能提供有限的最新条目。采集作业多次检查当日状态，服务器按北京时间每天保留首份有效快照。每期选稿从上期结束时间接续，按新闻发布时间过滤并去重。入选文本交由翻译作业处理，服务器固化译文后用 Vue 和 vite-ssg 构建全站，校验通过才切换发布指针。
 
 ### 内容怎么选
 
@@ -77,55 +64,13 @@ pnpm typecheck             # vue-tsc 类型检查
 
 ## 项目结构
 
-```
-.
-├── content/                          # 数据（提交进仓库，Git 即数据库）
-│   ├── snapshots/YYYY-MM-DD.json     # 每日采集的原料，英文原文
-│   └── issues/00N.json               # 每期成品，中英双份，出刊后不再变动
-├── scripts/
-│   ├── collect.ts                    # 每日采集
-│   ├── publish.ts                    # 每周出刊
-│   ├── rebuild-issue.ts              # 重算指定期（调参用）
-│   └── load-env.ts                   # 脚本侧加载 .env
-├── src/
-│   ├── main.ts                       # 入口：ViteSSG 多页 + 按路由装载数据
-│   ├── data/
-│   │   ├── types.ts                  # Snapshot / Issue 等数据契约
-│   │   ├── page-key.ts               # provide/inject 用的 InjectionKey
-│   │   ├── fetch-sources.ts          # RSS 抓取、超时、容错、HTML 实体解码
-│   │   ├── build-issue.ts            # 去重/聚类/排序/选取（纯函数）
-│   │   ├── assemble-issue.ts         # 选取 + 翻译，组装成一期
-│   │   ├── content-store.ts          # content/ 读写（仅构建期/脚本）
-│   │   ├── load-content.ts           # 按路由装载页面数据
-│   │   ├── translate.ts              # DeepL 翻译，无 key / 失败时降级
-│   │   ├── claude-links.ts           # Claude 板块的固定链接（不走采集）
-│   │   └── sample-issue.ts           # pnpm dev 用的示例数据（会被摇树删掉）
-│   ├── components/
-│   │   ├── App.vue                   # 布局外壳（header + RouterView + footer）
-│   │   ├── IssueView.vue             # 一期正文 + 上下期导航
-│   │   ├── ArchiveView.vue           # 往期列表
-│   │   ├── IssueSection.vue          # 一个分类板块
-│   │   ├── IssueItem.vue             # 单条目 + 来源署名
-│   │   ├── CategoryNav.vue           # 板块锚点目录
-│   │   ├── ClaudeLinks.vue           # Claude 固定链接板块
-│   │   ├── LangToggle.vue            # 中英文切换按钮
-│   │   └── ThemeToggle.vue           # 浅色/深色/跟随系统切换按钮
-│   ├── composables/
-│   │   ├── use-language.ts           # 持久化语言偏好，跨组件共享
-│   │   └── use-theme.ts              # 持久化主题偏好
-│   ├── styles/base.css               # 全局样式（CSS 变量、reset、深色模式）
-│   └── utils/
-│       ├── format-date.ts            # 条目日期格式化
-│       ├── site-url.ts               # 带 base 前缀的站内链接
-│       └── network.ts                # 超时竞速、错误信息格式化
-├── public/404.html                   # 未知路径的兜底页
-├── vite.config.ts                    # 插件 + ssgOptions.includedRoutes（枚举期号路由）
-├── sources.json                      # RSS 源配置（含分类与权重）
-└── .github/workflows/
-    ├── collect.yml                   # 每日采集 → commit
-    ├── publish.yml                   # 每周出刊 → commit → 调用 deploy
-    └── deploy.yml                    # 构建 → GitHub Pages + 服务器 rsync
-```
+| 入口 | 职责 |
+| --- | --- |
+| [文件交接](scripts/actions-exchange.ts) | 联网采集、批次认领、上传和回执核对 |
+| [出刊入口](scripts/publish-site.ts) | 收件、准备待译期号、推进发布和离线重建 |
+| [筛选与聚类](src/data/build-issue.ts) | 排序、来源配额和去重 |
+| [静态发布](src/data/publish-offline.ts) | 校验路由、资产和版本，原子替换指针 |
+| [备份与恢复](ops/archive.py) | 校验 JSON 和待译状态，隔离恢复 |
 
 ## 自定义数据源
 
@@ -139,23 +84,17 @@ pnpm typecheck             # vue-tsc 类型检查
 
 ## 定时任务的执行机制
 
-服务器离线出刊的隔离联调与切换步骤见 [服务器离线出刊运行手册](.docs/offline-publishing.md)。
+所有时间均为北京时间。定时只提供执行机会，验收以服务器归档和公开页面为准。
 
-三条流水线各司其职，都由 GitHub Actions 调度，无需自建服务器：
+| 调度入口 | 时间 | 行为 |
+| --- | --- | --- |
+| [采集](.github/workflows/collect-to-server.yml) | 每天 00:23、07:23、15:23 | 先读回执，当日已有快照就跳过，并检查缺采、备份和出刊异常 |
+| 宝塔选稿 | 周一 08:23 | 冻结入选原文并生成待译请求 |
+| [翻译](.github/workflows/translate-for-server.yml) | 周一 08:43、09:23、15:23 | 只领取有效批次，每批最多三次 |
+| 宝塔收件 | 每分钟 | 收齐即发，周一 23:53 截止，未译部分保留原文 |
+| 宝塔本机备份 | 每天 11:23 | 校验后保留最近七份日备份，切换副本另存 |
 
-| workflow | 触发 | 动作 | 权限 |
-|---|---|---|---|
-| [`collect.yml`](.github/workflows/collect.yml) | 每日 cron `23 23 * * *`（北京 07:23）、手动 | `pnpm collect` → commit，不构建不部署 | `contents: write` |
-| [`publish.yml`](.github/workflows/publish.yml) | 每周一 cron `23 0 * * 1`（北京 08:23）、手动 | `pnpm publish-issue` → commit → 调用 [`deploy.yml`](.github/workflows/deploy.yml) | `contents: write` + Pages |
-| [`deploy.yml`](.github/workflows/deploy.yml) | push 到 `main`（忽略 `content/**`）、手动、被调用 | typecheck → build → Pages + 服务器 rsync | Pages、`id-token: write` |
-
-几个关键点：
-
-- **不会构建回环**：用 `GITHUB_TOKEN` 推送的 commit 不会触发任何 workflow，这是 GitHub 的内建机制；`paths-ignore: content/**` 是第二道保险。
-- **[`deploy.yml`](.github/workflows/deploy.yml) 显式 checkout 分支最新提交**而不是触发本次运行的 SHA——被 [`publish.yml`](.github/workflows/publish.yml) 调用时，新一期的 commit 是运行开始之后才推上去的。
-- 出刊排在当日采集之后一小时，确保用上最新一份快照。
-- 两条写内容的流水线共用 `concurrency: content` 并在推送前 `git pull --rebase`，不会在 `main` 上撞车。
-- [`publish.yml`](.github/workflows/publish.yml) 的手动触发支持 `recent_days` 参数，这是冷启动出第 1 期用的路径。
+两项 Actions 均可从 main 手动触发。服务端定时任务调用一次性服务。代码更新、补跑、告警、备份和回退见[运行手册](.docs/offline-publishing.md)。
 
 ### 容错机制
 
@@ -174,7 +113,7 @@ pnpm typecheck             # vue-tsc 类型检查
 - `@unhead/vue` 管理 `<title>` 等 head 内容
 - Vite + TypeScript、ESLint（`@antfu/eslint-config`）、commitlint + husky（Conventional Commits）
 - pnpm 作为包管理器
-- 没有引入测试框架
+- Node 内置测试运行器
 
 ## Contributing
 

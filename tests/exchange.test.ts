@@ -276,3 +276,36 @@ test('a manual Friday issue is current and Monday resumes from its exact cutoff'
   const tuesday = { ...status, day: '2026-12-29', backup: '2026-12-28' }
   assert.deepEqual(inspectStatus(tuesday, new Date('2026-12-28T16:23:00Z')).alerts, ['overdue publication 2026-12-27'])
 })
+
+test('midnight collection waits for the intake tick and refuses a permanently stale receipt', async () => {
+  const { collectIfNeeded } = await import('../scripts/collect-if-needed')
+  const old = { day: '2026-12-15', collected: false, yesterday: true, backup: '2026-12-15', issue: 21, end: '2026-12-13T15:59:59.999Z', translated: true }
+  const before = new Date('2026-12-15T15:59:58Z')
+  const capture = async () => ({ ...snapshot, collectedAt: '2026-12-15T16:00:07Z' })
+  let reads = 0
+  let sent = 0
+  const send = async () => {
+    sent++
+  }
+  const read = async () => ++reads < 3 ? old : { ...old, day: '2026-12-16' }
+  let waits = 0
+  const wait = async () => {
+    waits++
+  }
+  await collectIfNeeded(before, read, capture, send, wait)
+  assert.equal(sent, 1)
+  assert.equal(waits, 1)
+  await assert.rejects(collectIfNeeded(before, async () => old, capture, send, wait), /stale/)
+  assert.equal(sent, 1)
+  assert.equal(waits, 3)
+})
+
+test('SFTP errors keep connection details out of logs and JSON', async () => {
+  const { inspect } = await import('node:util')
+  const { TransferError } = await import('../scripts/sftp')
+  const detail = 'ssh: connect to host demo.invalid port 1234'
+  const error = new TransferError(detail)
+  assert.equal(error.detail, detail)
+  assert.doesNotMatch(inspect(error), /demo\.invalid/)
+  assert.doesNotMatch(JSON.stringify(error), /demo\.invalid/)
+})

@@ -9,8 +9,16 @@ const run = promisify(execFile)
 const options = { timeout: 20000, maxBuffer: 1024 * 1024, encoding: 'utf8' } as const
 
 export class TransferError extends Error {
-  constructor(public readonly detail: string) {
+  readonly #detail: string
+
+  constructor(detail: string) {
     super('SFTP or SSH operation failed')
+    // 仅用于识别预期的拒绝响应，避免未捕获异常打印原始连接参数。
+    this.#detail = detail
+  }
+
+  get detail(): string {
+    return this.#detail
   }
 }
 

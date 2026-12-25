@@ -6,7 +6,7 @@ import { collectSnapshot } from '../src/data/fetch-sources'
  * 每日采集：抓全部 RSS 源，把当天的原料落成一份快照。
  *
  * 不翻译、不构建、不部署——只负责把「今天 feed 里有什么」留存下来，
- * 供之后出刊时聚合。由 .github/workflows/collect.yml 每日调用。
+ * 供之后本地重算使用。生产采集走受限文件交接。
  */
 
 const snapshot = await collectSnapshot()

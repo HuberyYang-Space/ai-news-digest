@@ -25,7 +25,7 @@ export interface SnapshotSourceError {
 }
 
 /**
- * 一天一份，落在 content/snapshots/YYYY-MM-DD.json。
+ * 一天一份，落在数据目录的 snapshots/YYYY-MM-DD.json。
  * 出刊时读取一个时间窗口内的多份快照作为原料。
  */
 export interface Snapshot {
@@ -71,7 +71,7 @@ export interface IssueStats {
   translated: boolean
 }
 
-/** 一期周刊，落在 content/issues/00N.json，除非显式重算否则不可变 */
+/** 一期周刊，落在数据目录的 issues/00N.json，除非显式重算否则不可变 */
 export interface Issue {
   number: number
   /** 覆盖窗口，ISO 日期（含） */

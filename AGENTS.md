@@ -19,7 +19,7 @@
 
 - 命令及参数见 [README 的快速开始](README.md#快速开始)。`pnpm dev` 读取示例数据，`pnpm build` 只用本地 JSON 生成静态站，`pnpm preview` 用于核对构建产物。
 - `pnpm collect` 会请求 RSS 并写入当天快照。`pnpm publish-issue` 与 `pnpm rebuild-issue` 默认会请求 DeepL，即使出刊命令带了 `--dry-run`。离线验证用 `--skip-translation`。
-- 仓库当前没有测试框架。改选取时，用 `pnpm rebuild-issue <期号> --skip-translation` 在隔离的内容副本上重算有原料的往期并核对 JSON。重算会覆盖目标期号文件。
+- 交接和出刊回归使用 Node 内置测试，执行 `node --import tsx --test tests/*.test.ts`。改选取时，用 `pnpm rebuild-issue <期号> --skip-translation` 在隔离的内容副本上重算有原料的往期并核对 JSON。重算会覆盖目标期号文件。
 - 改渲染时，用 `pnpm build` 和 `pnpm preview` 核对真实内容。改 Markdown 后运行 `pnpm check-docs`。改 README 时，用 `git ls-files` 核对相对链接的目标可随这次变更入库。
 - 脚本名固定为 `publish-issue`，因为 `pnpm publish` 是发包命令。
 
@@ -60,17 +60,13 @@
 - pnpm 11.15+ 对 `--frozen-lockfile` 安装启用 `minimumReleaseAge` 供应链检查。若某个依赖解析到了刚发布不久的版本，CI 可能以 `ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION` 拒绝 lockfile，哪怕几分钟前本地装得好好的。遇到该错误先确认触发检查的依赖版本。经授权调整依赖后，用 `pnpm install --frozen-lockfile` 复验。
 - **[`pnpm-workspace.yaml`](pnpm-workspace.yaml) 上的 `pnpm/yaml-enforce-settings` 规则要保持禁用。** 该文件存在只是为了携带 `allowBuilds: esbuild: true`（tsx 的依赖需要跑安装脚本，否则 pnpm 以 `ERR_PNPM_IGNORED_BUILDS` 中止）；启用那条规则会写入 `trustPolicy: no-downgrade`，导致 `undici-types@6.21.0`（当前钉住的 `@types/node` 的传递依赖）以 `ERR_PNPM_TRUST_DOWNGRADE` 装不上。要启用得先升 `@types/node`。
 - **ESLint 忽略 `content/**`**：那是抓来的数据不是源码，feed 文本里合法地含有会触发 `no-irregular-whitespace` 的字符。
-- [`lint-staged`](lint-staged.config.mjs) 里的 `vue-tsc` 要用 `bash -c` 包住，否则 lint-staged 自动追加的文件参数会让它绕过 [`tsconfig.json`](tsconfig.json)。CI 里另有一个独立的 typecheck 步骤跑在 `pnpm build` 之前。
+- [`lint-staged`](lint-staged.config.mjs) 里的 `vue-tsc` 要用 `bash -c` 包住，否则 lint-staged 自动追加的文件参数会让它绕过 [`tsconfig.json`](tsconfig.json)。发布代码前执行 `pnpm typecheck` 和隔离构建。
 
 ### CI/CD
 
-三条 workflow 的对照表见 [README「定时任务的执行机制」](README.md#定时任务的执行机制)，拆分理由见 [`.docs/architecture.md`](.docs/architecture.md)。以下是不能动的部分：
-
-- **两个 cron 都停在第 23 分钟，不要移回 `:00`。** GitHub 在高峰期是**丢弃**定时触发而不是延后执行，整点（尤其 UTC 午夜）是最挤的时段。[`publish.yml`](.github/workflows/publish.yml) 原来的 `0 0 * * 1` 在第一个该触发的周一就没响，第 2 期是手动补发的。
-- **[`deploy.yml`](.github/workflows/deploy.yml) 必须 checkout `ref: ${{ github.ref_name }}`，不是触发本次运行的 SHA。** 被 [`publish.yml`](.github/workflows/publish.yml) 调用时，新一期的 commit 是运行开始之后才推上去的，用默认 SHA 会构建出一个没有新期号的站点。
-- **出刊窗口的起点必须是上一期的 `endDate`**（[`scripts/publish.ts`](scripts/publish.ts)），不能改成重算「上一个完整周」。前者能让漏掉的那周被下一次出刊顺带扫进来，后者会把跳过那周的快照永久丢弃。
-- **两条写内容的 workflow 共用 `concurrency: group: content` 并在推送前 `git pull --rebase`**，不要拆开，否则会在 `main` 上撞车。
-- [`deploy.yml`](.github/workflows/deploy.yml) 的 `paths-ignore: content/**` 是防构建回环的第二道保险（第一道是 GitHub 不为 `GITHUB_TOKEN` 推送的 commit 触发 workflow），不要删。
+- 采集和翻译由两条受限 Actions 执行。定时避开整点，按服务器回执核对实际结果，禁止向 Git 写入周报数据。
+- 服务器负责选取、离线构建和原子发布。出刊窗口从上一期的 endDate 接续，翻译齐全即可发布，超时保留已收到的译文。冻结后禁止迟到结果改写成品。
+- 宝塔统一调度收件、选稿和本机备份，同一任务不得重复开启 systemd timer。操作前查[离线出刊运行手册](.docs/offline-publishing.md)，先验证备份和回退路径。
 
 ### 协作文档
 
