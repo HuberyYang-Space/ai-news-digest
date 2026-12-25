@@ -93,7 +93,8 @@ export function inspectStatus(status: Record<string, unknown> | undefined, now: 
     alerts.push(`missing backup ${due}`)
 
   const week = lastCompleteWeek(now)
-  if (end > week.end)
+  // 周中手动出刊可以覆盖本周已过去的时段，周一仍检查剩余窗口。
+  if (end > now.toISOString())
     throw new Error('Future issue in publication status')
   if (now.toISOString() >= translationDeadline(week.end) && end < week.end)
     alerts.push(`overdue publication ${cstDateStamp(new Date(week.end))}`)

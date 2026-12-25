@@ -248,3 +248,31 @@ test('collection skips an archived day, rechecks across midnight and reports gap
   assert.deepEqual(events, ['read', 'fetch', 'send'])
   assert.deepEqual(alerts, ['missing snapshot 2026-12-14'])
 })
+
+test('a manual Friday issue is current and Monday resumes from its exact cutoff', async (t) => {
+  const { inspectStatus } = await import('../src/data/publication-status')
+  const { nextIssueWindow } = await import('../src/data/publish-window')
+  const end = '2026-12-25T03:13:21.946Z'
+  const status = { day: '2026-12-25', collected: true, yesterday: true, backup: '2026-12-25', issue: 23, end, translated: true }
+  const now = new Date('2026-12-25T06:50:00Z')
+  assert.deepEqual(inspectStatus(status, now).alerts, [])
+  assert.throws(() => inspectStatus({ ...status, end: '2026-12-26T00:00:00.000Z' }, now), /Future/)
+  const root = await mkdtemp(join(tmpdir(), 'weekly-manual-'))
+  const previous = process.env.AI_WEEKLY_DATA_DIR
+  t.after(async () => {
+    if (previous === undefined)
+      delete process.env.AI_WEEKLY_DATA_DIR
+    else
+      process.env.AI_WEEKLY_DATA_DIR = previous
+    await rm(root, { recursive: true, force: true })
+  })
+  process.env.AI_WEEKLY_DATA_DIR = root
+  await mkdir(join(root, 'issues'))
+  await writeFile(join(root, 'issues/023.json'), JSON.stringify({ number: 23, endDate: end }))
+  assert.deepEqual(await nextIssueWindow(new Date('2026-12-28T00:23:00Z')), {
+    number: 24,
+    window: { start: end, end: '2026-12-27T15:59:59.999Z' },
+  })
+  const tuesday = { ...status, day: '2026-12-29', backup: '2026-12-28' }
+  assert.deepEqual(inspectStatus(tuesday, new Date('2026-12-28T16:23:00Z')).alerts, ['overdue publication 2026-12-27'])
+})
