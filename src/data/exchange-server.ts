@@ -3,7 +3,8 @@ import type { Grant, PendingIssue } from './offline-issue'
 import { randomUUID } from 'node:crypto'
 import { mkdir, readdir, readFile, rename, rm } from 'node:fs/promises'
 import { join } from 'node:path'
-import { acceptSnapshot, checksum, packetData, packetId, readPacket } from './exchange'
+import { cstDateStamp } from './content-store'
+import { acceptSnapshot, checksum, isoDate, packetData, packetId, readPacket } from './exchange'
 import { hasCode, jsonBytes, writeAtomic } from './file-io'
 import { applyTranslation, claimBatch } from './offline-issue'
 
@@ -59,6 +60,15 @@ async function acceptPacket(layout: ExchangeLayout, role: Role, packet: Packet, 
     const synthetic = transferId.startsWith('probe-')
     if (synthetic && layout.environment !== 'stage')
       throw new Error('A probe packet requires staging')
+    // 回执过期后仍按公开刊期保护已清理的日期，漏刊时允许补投。
+    const date = packet.manifest.captureDate
+    const day = 86400000
+    if (layout.environment === 'production' && date && date < cstDateStamp(new Date(now.getTime() - 13 * day))) {
+      const status = await readOptionalJson<{ end: string }>(join(layout.exchangeRoot, 'collect/receipts/status.json'))
+      const end = Date.parse(isoDate(status?.end))
+      if (date < cstDateStamp(new Date(end - day)))
+        throw new Error('Snapshot outside retention window')
+    }
     const data = synthetic ? join(layout.stateRoot, 'probe') : layout.dataRoot
     return { status: await acceptSnapshot(data, packet) }
   }

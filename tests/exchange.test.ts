@@ -309,3 +309,30 @@ test('SFTP errors keep connection details out of logs and JSON', async () => {
   assert.doesNotMatch(inspect(error), /demo\.invalid/)
   assert.doesNotMatch(JSON.stringify(error), /demo\.invalid/)
 })
+
+test('production declines expired snapshots after receipt expiry but accepts missed windows', async (t) => {
+  const { createPacket, jsonBytes, writePacket } = await import('../src/data/exchange')
+  const { receiveExchange } = await import('../src/data/exchange-server')
+  const root = await mkdtemp(join(tmpdir(), 'weekly-replay-'))
+  t.after(() => rm(root, { recursive: true, force: true }))
+  const layout = {
+    dataRoot: join(root, 'data'),
+    exchangeRoot: join(root, 'exchange'),
+    stateRoot: join(root, 'state'),
+    environment: 'production' as const,
+  }
+  const inbox = join(layout.exchangeRoot, 'collect', 'inbox')
+  const receipts = join(layout.exchangeRoot, 'collect', 'receipts')
+  await mkdir(receipts, { recursive: true })
+  const date = '2026-12-14'
+  const submit = async (id: string, end: string) => {
+    await writeFile(join(receipts, 'status.json'), JSON.stringify({ end }))
+    await writePacket(inbox, createPacket('snapshot', id, jsonBytes(snapshot), date))
+    await receiveExchange(layout, () => new Date('2027-01-12T00:00:00Z'))
+    return JSON.parse(await readFile(join(receipts, `${id}.json`), 'utf8')).status
+  }
+  assert.equal(await submit('expired', '2026-12-16T15:59:59.999Z'), 'rejected')
+  await assert.rejects(readFile(join(layout.dataRoot, 'snapshots', `${date}.json`)), { code: 'ENOENT' })
+  assert.equal(await submit('buffer', '2026-12-15T15:59:59.999Z'), 'accepted')
+  assert.equal(await submit('retry', '2026-12-13T15:59:59.999Z'), 'duplicate')
+})

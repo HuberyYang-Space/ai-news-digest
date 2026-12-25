@@ -32,6 +32,7 @@ pnpm preview               # 本地预览构建产物
 pnpm lint                  # ESLint 检查
 pnpm typecheck             # vue-tsc 类型检查
 node --import tsx --test tests/*.test.ts
+python3 -B -m unittest discover -s tests -p 'test_retention.py'
 ```
 
 `pnpm publish-issue` 的常用参数：
@@ -92,7 +93,9 @@ RSS 只能提供有限的最新条目。采集作业多次检查当日状态，�
 | 宝塔选稿 | 周一 08:23 | 冻结入选原文并生成待译请求 |
 | [翻译](.github/workflows/translate-for-server.yml) | 周一 08:43、09:23、15:23 | 只领取有效批次，每批最多三次 |
 | 宝塔收件 | 每分钟 | 收齐即发，周一 23:53 截止，未译部分保留原文 |
-| 宝塔本机备份 | 每天 11:23 | 校验后保留最近七份日备份，切换副本另存 |
+| 宝塔本机备份 | 每天 11:23 | 保留七份日备份，切换副本另存，备份成功后[清理过期文件](.docs/offline-publishing.md#自动清理) |
+
+正式周报永久保存。原始快照至少保留最近 14 个自然日，未出刊及后续选稿所需的原料继续保留。历史站点可从成品重建，重新选稿需要完整的原始快照副本。
 
 两项 Actions 均可从 main 手动触发。服务端定时任务调用一次性服务。代码更新、补跑、告警、备份和回退见[运行手册](.docs/offline-publishing.md)。
 

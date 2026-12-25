@@ -1,3 +1,3 @@
 #!/bin/sh
 set -eu
-exec python3 "$(dirname "$0")/../ops/archive.py" "$@"
+exec python3 -B "$(dirname "$0")/../ops/archive.py" "$@"

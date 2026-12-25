@@ -14,6 +14,7 @@ import tarfile
 from tempfile import TemporaryDirectory
 from zoneinfo import ZoneInfo
 
+PRODUCTION = Path("/srv/ai-weekly")
 SHA = re.compile(r"[0-9a-f]{40}")
 DATA_FILE = re.compile(r"(snapshots/(\d{4}-\d{2}-\d{2})|issues/(\d{3,}))\.json")
 RECEIPT = re.compile(r"state/receipts/translate/[a-z0-9][a-z0-9-]{0,159}\.json")
@@ -262,6 +263,29 @@ def backup(cutover):
     for expired in dates[7:]:
         shutil.rmtree(expired)
     print(f"[backup] verified {len(files)} files in {target}")
+    if environment == "production" and not cutover:
+        mode = os.environ.get("AI_WEEKLY_RETENTION", "preview")
+        if mode in ("apply", "preview"):
+            import retention
+            if mode == "apply" and root != PRODUCTION:
+                raise ValueError("Unexpected production root")
+            retention.run(root, manifest, datetime.now(tz=SHANGHAI), apply=mode == "apply")
+
+
+def preview():
+    import retention
+    environment, root = server_root()
+    if environment != "production":
+        raise ValueError("Preview requires production layout")
+    today = datetime.now(tz=SHANGHAI)
+    folder = absolute_directory(os.environ.get("AI_WEEKLY_BACKUP_DIR", "/var/backups/ai-weekly"))
+    target = folder / environment / today.date().isoformat()
+    manifest = read_json(target / "manifest.json")
+    archive = target / "data.tar.gz"
+    if manifest["archiveSha256"] != fingerprint(archive):
+        raise ValueError("Backup failed verification")
+    checked_extract(archive, manifest, None)
+    retention.run(root, manifest, today)
 
 
 def restore(bundle, destination):
@@ -291,6 +315,7 @@ def main():
     ingest.add_argument("source")
     ingest.add_argument("bundle", type=absolute_directory)
     ingest.add_argument("--final", action="store_true")
+    commands.add_parser("preview")
     make_backup = commands.add_parser("backup")
     make_backup.add_argument("--cutover", action="store_true")
     recovery = commands.add_parser("restore")
@@ -301,6 +326,8 @@ def main():
         export_history(args.source, args.destination)
     elif args.command == "import":
         import_history(args.source, args.bundle, args.final)
+    elif args.command == "preview":
+        preview()
     elif args.command == "backup":
         backup(args.cutover)
     else:

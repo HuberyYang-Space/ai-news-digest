@@ -94,3 +94,88 @@ class RetentionTest(unittest.TestCase):
         self.pointer.unlink()
         self.pointer.symlink_to(previous / "ai-news-digest")
         self.assertEqual(self.candidates(), [])
+
+    def test_pairs_inflight_and_private_status(self):
+        exchange = self.root / "exchange/production/collect"
+        private = self.root / "state/receipts/collect"
+        name = "snapshot-2026-12-01-17-1"
+        receipt = dict(transferId=name, status="accepted")
+        public = exchange / f"receipts/{name}.json"
+        save(exchange / "receipts/status.json", {})
+        save(private / public.name, receipt)
+        future = datetime.now(timezone.utc) + timedelta(days=15)
+        self.assertNotIn(private / public.name, self.candidates(future))
+        save(public, receipt)
+        self.assertIn(private / public.name, self.candidates(future))
+        save(exchange / f"inbox/{name}.ready/manifest.json", {})
+        self.assertNotIn(private / public.name, self.candidates(future))
+        self.assertNotIn(exchange / "receipts/status.json", self.candidates(future))
+
+    def test_abandoned_and_rejected_packets(self):
+        inbox = self.root / "exchange/production/collect/inbox"
+        partial = inbox / "snapshot-2026-12-01-1-1.part"
+        save(partial / "manifest.json", {})
+        other = inbox / "unknown.part"
+        save(other / "secret", {})
+        bad = self.root / "state/rejected/collect/abababab-1234-4111-8222-0123456789ab-snapshot-2026-12-01-1-1.ready"
+        save(bad / "payload.json", {})
+        now = datetime.now(timezone.utc)
+        self.assertNotIn(partial, self.candidates(now))
+        self.assertIn(partial, self.candidates(now + timedelta(days=8)))
+        self.assertNotIn(bad, self.candidates(now + timedelta(days=8)))
+        future = now + timedelta(days=15)
+        self.assertIn(bad, self.candidates(future))
+        self.assertNotIn(other, self.candidates(future))
+        (partial / "payload.json").symlink_to(self.issue)
+        self.assertNotIn(partial, self.candidates(future))
+        (partial / "payload.json").unlink()
+        retention.run(self.root, self.manifest(), future, apply=True)
+        self.assertFalse(partial.exists() or bad.exists())
+        self.assertTrue(other.is_dir())
+
+    def test_replaced_file_and_retry(self):
+        from unittest.mock import patch
+        manifest = self.manifest()
+        retention.run(self.root, manifest, NOW, apply=False)
+        self.assertTrue(self.old.exists())
+        real = retention.plan
+
+        def replace(*args):
+            result = real(*args)
+            self.old.unlink()
+            self.old.symlink_to(self.issue)
+            return result
+
+        with patch.object(retention, "plan", replace):
+            retention.run(self.root, manifest, NOW, apply=True)
+        self.assertTrue(self.old.is_symlink())
+        self.old.unlink()
+        self.snapshot("2026-12-11")
+        with patch.object(Path, "unlink", side_effect=PermissionError):
+            with self.assertRaises(PermissionError):
+                retention.run(self.root, manifest, NOW, apply=True)
+        self.assertTrue(self.old.is_file())
+        for _ in range(2):
+            retention.run(self.root, manifest, NOW, apply=True)
+        self.assertFalse(self.old.exists())
+        self.assertTrue(self.recent.is_file())
+        self.assertEqual(sha256(self.issue.read_bytes()).hexdigest(), self.sha)
+
+    def test_backup_gates(self):
+        import archive
+        from unittest.mock import patch
+        settings = dict(AI_WEEKLY_HOME=str(self.root), AI_WEEKLY_ENV="production",
+                        AI_WEEKLY_BACKUP_DIR=str(self.root / "backups"), AI_WEEKLY_RETENTION="apply")
+        with patch.dict("os.environ", settings), patch.object(archive, "PRODUCTION", self.root), \
+                patch.object(retention, "run") as run:
+            archive.backup(True)
+            run.assert_not_called()
+            with patch.object(archive, "checked_extract", side_effect=ValueError):
+                with self.assertRaises(ValueError):
+                    archive.backup(False)
+            run.assert_not_called()
+            archive.backup(False)
+            run.assert_called_once()
+            archive.backup(False)
+            run.assert_called_once()
+        self.assertTrue(self.old.exists())
