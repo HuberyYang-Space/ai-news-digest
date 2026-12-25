@@ -2,12 +2,13 @@ import type { Buffer } from 'node:buffer'
 import type { Issue } from './types'
 import { randomUUID } from 'node:crypto'
 import { chmod, mkdir, mkdtemp, readdir, readFile, readlink, rename, rm, stat, symlink, writeFile } from 'node:fs/promises'
-import { dirname, join } from 'node:path'
+import { basename, dirname, join } from 'node:path'
 import { checksum } from './exchange'
-import { hasCode, jsonBytes, writeOnce } from './file-io'
+import { hasCode, jsonBytes, writeAtomic, writeOnce } from './file-io'
 
 export interface ReleaseLayout {
   dataRoot: string
+  stateRoot: string
   workDir: string
   releasesDir: string
   pointer: string
@@ -138,6 +139,18 @@ export async function publishOffline(
 
   // 文件已入档但指针未切换时，重跑使用相同成品和版本。
   await writeOnce(join(dataIssues, filename), issueBytes, 'A different issue is already archived with this number')
+  // 记录真实切换关系。同版本重试不覆盖上版，切换中断时清理端按目标不匹配跳过。
+  try {
+    const previous = await readlink(layout.pointer)
+    if (previous !== site) {
+      const pair = { previous: basename(dirname(previous)), current: basename(release) }
+      await writeAtomic(join(layout.stateRoot, 'previous-release.json'), jsonBytes(pair))
+    }
+  }
+  catch (error) {
+    if (!hasCode(error, 'ENOENT'))
+      console.warn('[publish] previous release unavailable, check retention before pruning')
+  }
   await activate(layout.pointer, site)
   return release
 }

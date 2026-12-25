@@ -2,7 +2,7 @@ import type { Issue } from '../src/data/types'
 import assert from 'node:assert/strict'
 import { mkdir, mkdtemp, readFile, readlink, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { dirname, join } from 'node:path'
+import { basename, dirname, join } from 'node:path'
 // eslint-disable-next-line test/no-import-node-test -- 本项目的回归用例使用 Node 内置运行器。
 import { test } from 'node:test'
 
@@ -81,6 +81,7 @@ test('failed builds keep the old version and a retry after archive commit reuses
   await symlink(previous, pointer)
   const layout = {
     dataRoot,
+    stateRoot: join(root, 'state'),
     workDir: join(root, 'work'),
     releasesDir: join(root, 'releases'),
     pointer,
@@ -115,6 +116,19 @@ test('failed builds keep the old version and a retry after archive commit reuses
   assert.equal(builds, 1)
   assert.deepEqual(await readFile(join(dataRoot, 'issues', '021.json')), saved)
   assert.match(await readFile(join(pointer, 'issues', '21', 'index.html'), 'utf8'), /第 21 期/)
+  const marker = join(layout.stateRoot, 'previous-release.json')
+  const initial = await readlink(pointer)
+  layout.codeVersion = 'updated'
+  const next = await publishOffline(layout, issue, build)
+  const pair = await readFile(marker, 'utf8')
+  assert.deepEqual(JSON.parse(pair), { previous: basename(dirname(initial)), current: basename(next) })
+  await publishOffline(layout, issue, build)
+  assert.equal(await readFile(marker, 'utf8'), pair)
+  await rm(pointer)
+  await symlink(initial, pointer)
+  layout.codeVersion = 'manual-rollback'
+  await publishOffline(layout, issue, build)
+  assert.equal(JSON.parse(await readFile(marker, 'utf8')).previous, basename(dirname(initial)))
 })
 
 test('late Monday runs still claim batches until the 23:53 Shanghai cutoff', async () => {
