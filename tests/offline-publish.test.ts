@@ -116,3 +116,20 @@ test('failed builds keep the old version and a retry after archive commit reuses
   assert.deepEqual(await readFile(join(dataRoot, 'issues', '021.json')), saved)
   assert.match(await readFile(join(pointer, 'issues', '21', 'index.html'), 'utf8'), /第 21 期/)
 })
+
+test('late Monday runs still claim batches until the 23:53 Shanghai cutoff', async () => {
+  const { claimBatch, createPending, freezeIssue } = await import('../src/data/offline-issue')
+  const { translationDeadline } = await import('../src/data/publication-status')
+  for (const [end, firstRun, cutoff] of [
+    ['2026-12-13T15:59:59.999Z', '2026-12-14T14:55:30Z', '2026-12-14T15:53:00.000Z'],
+    ['2026-12-20T15:59:59.999Z', '2026-12-21T06:20:01Z', '2026-12-21T15:53:00.000Z'],
+  ]) {
+    const pending = createPending({ ...issue, endDate: end }, translationDeadline(end))
+    assert.equal(pending.request.deadline, cutoff)
+    assert.equal(freezeIssue(pending, new Date(firstRun)), undefined)
+    const input = { requestId: pending.requestId, requestSha256: pending.requestSha256, batchId: '0' }
+    assert.equal(claimBatch(pending, input, 'late', new Date(firstRun)).attempt, 1)
+    assert.throws(() => claimBatch(pending, input, 'closed', new Date(cutoff)), /closed/)
+    assert.equal(freezeIssue(pending, new Date(cutoff))?.stats.translated, false)
+  }
+})

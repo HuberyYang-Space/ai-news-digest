@@ -3,7 +3,7 @@ name: Translate selected batches
 on:
   schedule:
     - cron: '43 0 * * 1'
-    - cron: '23,43 1 * * 1'
+    - cron: '23 1,7 * * 1'
   workflow_dispatch:
     inputs:
       probe:

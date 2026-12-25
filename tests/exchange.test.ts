@@ -154,3 +154,97 @@ test('a source timeout closes the request that never finishes sending RSS', { ti
   await new Promise(resolve => setTimeout(resolve, 300))
   assert.equal(disconnected, true)
 })
+
+test('status reflects the live pointer, backup and real calendar days without rewriting unchanged files', async (t) => {
+  const { writeStatus, inspectStatus } = await import('../src/data/publication-status')
+  const { stat, symlink } = await import('node:fs/promises')
+  const root = await mkdtemp(join(tmpdir(), 'weekly-status-'))
+  t.after(() => rm(root, { recursive: true, force: true }))
+  const pointer = join(root, 'web')
+  const layout = { dataRoot: root, exchangeRoot: root, pointer, environment: 'stage' as const }
+  const now = new Date('2026-12-15T16:53:21Z')
+  const day = '2026-12-16'
+  await mkdir(join(root, 'snapshots'))
+  await mkdir(join(root, 'issues'))
+  await mkdir(join(root, 'release/site'), { recursive: true })
+  await symlink(join(root, 'release/site'), pointer)
+  await writeFile(join(root, 'release/release.json'), JSON.stringify({ issueNumber: 21 }))
+  await writeFile(join(root, 'issues/021.json'), JSON.stringify({
+    number: 21,
+    endDate: '2026-12-13T15:59:59.999Z',
+    stats: { translated: true },
+    sections: ['private'],
+  }))
+  const file = join(root, 'collect/receipts/status.json')
+  await writeStatus(layout, now, root)
+  const load = async () => JSON.parse(await readFile(file, 'utf8'))
+  const before = await load()
+  assert.equal(inspectStatus(before, now).collected, false)
+  assert.deepEqual(inspectStatus(before, now).alerts, ['missing snapshot 2026-12-15', 'missing backup 2026-12-15'])
+  await writeFile(join(root, 'snapshots', `${day}.json`), '{}')
+  await mkdir(join(root, 'stage/2026-12-16'), { recursive: true })
+  await writeFile(join(root, 'stage/2026-12-16/manifest.json'), '{}')
+  await writeFile(join(root, 'stage/2026-12-16/data.tar.gz'), 'verified')
+  const later = new Date('2026-12-16T10:13:51Z')
+  await writeStatus(layout, later, root)
+  assert.equal(inspectStatus(await load(), later).collected, true)
+  assert.deepEqual(inspectStatus(await load(), later).alerts, ['missing snapshot 2026-12-15'])
+  assert.doesNotMatch(await readFile(file, 'utf8'), /private/)
+  const inode = (await stat(file)).ino
+  await writeStatus(layout, later, root)
+  assert.equal((await stat(file)).ino, inode)
+  await writeFile(file, '{')
+  await writeStatus(layout, later, root)
+  assert.equal(inspectStatus(await load(), later).collected, true)
+  assert.throws(() => inspectStatus(before, new Date('2026-12-16T16:00:00Z')), /status/i)
+  assert.throws(() => inspectStatus({ ...before, collected: 'false' }, now), /status/i)
+  assert.throws(() => inspectStatus(undefined, now), /status/i)
+})
+
+test('publication alarms respect Monday grace, report overdue issues and distinguish degraded translations', async () => {
+  const { inspectStatus } = await import('../src/data/publication-status')
+  const status = {
+    day: '2026-12-21',
+    collected: true,
+    yesterday: true,
+    backup: '2026-12-21',
+    issue: 21,
+    end: '2026-12-13T15:59:59.999Z',
+    translated: true,
+  }
+  assert.deepEqual(inspectStatus(status, new Date('2026-12-21T14:55:30Z')).alerts, [])
+  const next = { ...status, day: '2026-12-22' }
+  const now = new Date('2026-12-21T16:23:00Z')
+  assert.deepEqual(inspectStatus(next, now).alerts, ['overdue publication 2026-12-20'])
+  const published = { ...next, issue: 22, end: '2026-12-20T15:59:59.999Z' }
+  assert.deepEqual(inspectStatus(published, now).alerts, [])
+  assert.deepEqual(inspectStatus({ ...published, translated: false }, now).alerts, ['incomplete translation #22'])
+})
+
+test('collection skips an archived day, rechecks across midnight and reports gaps after delivery', async () => {
+  const { collectIfNeeded } = await import('../scripts/collect-if-needed')
+  const events: string[] = []
+  const snapshotAt = (time: string) => async () => {
+    events.push('fetch')
+    return { ...snapshot, collectedAt: time }
+  }
+  const send = async () => {
+    events.push('send')
+  }
+  const before = new Date('2026-12-15T15:59:58Z')
+  const first = { day: '2026-12-15', collected: false, yesterday: false, backup: '2026-12-15', issue: 21, end: '2026-12-13T15:59:59.999Z', translated: true }
+  const second = { ...first, day: '2026-12-16', collected: true }
+  const read = async () => {
+    events.push('read')
+    return events.length === 1 ? first : second
+  }
+  const result = await collectIfNeeded(before, read, snapshotAt('2026-12-15T16:00:07Z'), send)
+  assert.deepEqual(events, ['read', 'fetch', 'read'])
+  assert.deepEqual(result, ['missing snapshot 2026-12-15'])
+  events.length = 0
+  await collectIfNeeded(new Date('2026-12-15T16:53:21Z'), async () => second, snapshotAt('unused'), send)
+  assert.deepEqual(events, [])
+  const alerts = await collectIfNeeded(before, read, snapshotAt(before.toISOString()), send)
+  assert.deepEqual(events, ['read', 'fetch', 'send'])
+  assert.deepEqual(alerts, ['missing snapshot 2026-12-14'])
+})

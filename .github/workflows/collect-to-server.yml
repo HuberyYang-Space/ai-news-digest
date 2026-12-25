@@ -2,7 +2,7 @@ name: Collect snapshots to server
 
 on:
   schedule:
-    - cron: '23 23 * * *'
+    - cron: '23 7,16,23 * * *'
   workflow_dispatch:
     inputs:
       probe:

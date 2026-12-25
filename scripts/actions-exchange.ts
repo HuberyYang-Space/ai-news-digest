@@ -1,7 +1,7 @@
 import type { Packet } from '../src/data/exchange'
 import type { BatchTranslation } from '../src/data/translate'
 import { execFile } from 'node:child_process'
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { appendFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import process from 'node:process'
@@ -13,6 +13,7 @@ import { probeDate, probeSnapshot } from '../src/data/exchange-probe'
 import { collectSnapshot } from '../src/data/fetch-sources'
 import { parseTranslationRequest } from '../src/data/offline-issue'
 import { translateBatch } from '../src/data/translate'
+import { collectIfNeeded } from './collect-if-needed'
 import { fetchRequest, putParts, readRemoteReceipt, retryTransfer, Sftp, sftpPath, TransferError } from './sftp'
 
 function required(name: string): string {
@@ -100,16 +101,28 @@ async function deliver(sftp: Sftp, working: string, packet: Packet): Promise<Rec
 }
 
 async function collect(sftp: Sftp, working: string, runId: string): Promise<void> {
-  const snapshot = await collectSnapshot({ reportError: false })
-  const date = cstDateStamp(new Date(snapshot.collectedAt))
-  console.log(`[collect] ${date}, ${snapshot.items.length} items, ${snapshot.errors.length} unavailable sources`)
-  if (!snapshot.items.length)
-    throw new Error('All RSS sources returned no items')
-  const bytes = jsonBytes(snapshot)
-  const receipt = await deliver(sftp, working, createPacket('snapshot', `snapshot-${date}-${runId}`, bytes, date))
-  console.log(`[collect] ${date} ${receipt.status}`)
-  if (receipt.status === 'rejected')
-    throw new Error('Server rejected this snapshot')
+  const alerts = await collectIfNeeded(
+    new Date(),
+    () => retryTransfer(() => readRemoteReceipt(sftp, working, 'status')),
+    () => collectSnapshot({ reportError: false }),
+    async (snapshot) => {
+      const date = cstDateStamp(new Date(snapshot.collectedAt))
+      console.log(`[collect] ${date}, ${snapshot.items.length} items, ${snapshot.errors.length} unavailable sources`)
+      if (!snapshot.items.length)
+        throw new Error('All RSS sources returned no items')
+      const bytes = jsonBytes(snapshot)
+      const receipt = await deliver(sftp, working, createPacket('snapshot', `snapshot-${date}-${runId}`, bytes, date))
+      console.log(`[collect] ${date} ${receipt.status}`)
+      if (receipt.status === 'rejected')
+        throw new Error('Server rejected this snapshot')
+    },
+  )
+  if (alerts.length) {
+    const message = alerts.join(', ')
+    if (process.env.GITHUB_STEP_SUMMARY)
+      await appendFile(process.env.GITHUB_STEP_SUMMARY, `AI Weekly — ${message}\n`)
+    throw new Error(message)
+  }
 }
 
 function resultFields(result: BatchTranslation) {

@@ -12,6 +12,7 @@ import { probeIssue } from '../src/data/exchange-probe'
 import { pendingPath, readOptionalJson, receiveExchange } from '../src/data/exchange-server'
 import { hasCode, writeAtomic } from '../src/data/file-io'
 import { createPending, freezeIssue } from '../src/data/offline-issue'
+import { translationDeadline, writeStatus } from '../src/data/publication-status'
 import { publishOffline } from '../src/data/publish-offline'
 import { nextIssueWindow } from '../src/data/publish-window'
 import { serverLayout } from '../src/data/server-layout'
@@ -19,7 +20,6 @@ import { serverLayout } from '../src/data/server-layout'
 const layout = serverLayout()
 const requests = join(layout.exchangeRoot, 'translate', 'requests')
 const day = 24 * 60 * 60 * 1000
-const deadlineOffset = (10 * 60 + 23) * 60 * 1000
 const run = promisify(execFile)
 
 async function build(dataRoot: string, site: string): Promise<void> {
@@ -101,7 +101,7 @@ async function prepare(now: Date): Promise<PendingIssue | undefined> {
   const issue = await assembleIssue({ number, window, skipTranslation: true })
   if (!issue.stats.published)
     throw new Error('No selected items in the publication window')
-  const deadline = new Date(Date.parse(window.end) + 1 + deadlineOffset).toISOString()
+  const deadline = translationDeadline(window.end)
   const pending = createPending(issue, deadline)
   await save(pending)
   console.log(`[publish] prepared issue ${number}, ${issue.stats.published} selected items, deadline ${deadline}`)
@@ -121,6 +121,7 @@ if (mode === 'prepare' || mode === 'advance') {
   current ??= mode === 'prepare' ? await prepare(now) : undefined
   if (current)
     await advance(current, now)
+  await writeStatus(layout, new Date())
 }
 else if (mode === 'rebuild-archived') {
   if (pending)
